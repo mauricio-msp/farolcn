@@ -1,0 +1,32 @@
+---
+title: Primeira visita
+description: Abra um tour sozinho, uma vez só.
+---
+
+```tsx
+<Tour id="welcome" autoStart="once">
+```
+
+Depois que a pessoa finaliza ou pula, o navegador lembra disso pelo `id` do tour. Mude o id, por exemplo para `welcome-2`, para mostrar uma versão nova a todos.
+
+## Mostre de novo
+
+Um `TourTrigger` sempre abre o tour. O `reset` faz ele voltar a abrir sozinho na próxima visita.
+
+```tsx
+const { reset, start } = useTour('welcome')
+```
+
+## Lembre na conta
+
+O navegador esquece quando a pessoa troca de computador. Se existe uma conta, salve nela.
+
+```tsx
+<Tour
+  id="welcome"
+  autoStart={!user.hasSeenTour}
+  onEnd={(reason) => {
+    if (reason !== 'stop') void saveTourSeen()
+  }}
+>
+```

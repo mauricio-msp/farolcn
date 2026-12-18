@@ -1,0 +1,17 @@
+{
+  "$schema": "./node_modules/oxfmt/configuration_schema.json",
+  "printWidth": 100,
+  "semi": false,
+  "singleQuote": true,
+  "trailingComma": "all",
+  "ignorePatterns": [
+    "**/dist",
+    "**/.next",
+    "**/.registry",
+    "site/public/r",
+    "site/public/vanilla/tour.js",
+    "pnpm-lock.yaml",
+    "**/AGENTS.md",
+    "site/public/skill"
+  ]
+}

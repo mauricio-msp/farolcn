@@ -1,0 +1,35 @@
+---
+title: Controls
+description: Progress, skip, back and next.
+---
+
+<Example name="basic" />
+
+## Anatomy
+
+```tsx
+<TourFooter>
+  <TourProgress />
+  <TourSkip />
+  <TourPrevious />
+  <TourNext />
+</TourFooter>
+```
+
+You can use the same footer in every step. `TourPrevious` hides on the first step, `TourSkip` hides on the last one, and `TourNext` changes its text there.
+
+## Your own texts
+
+```tsx
+<TourProgress>{(current, total) => `${current}/${total}`}</TourProgress>
+<TourSkip>Not now</TourSkip>
+<TourNext finish="Start working">Continue</TourNext>
+```
+
+## Props
+
+The buttons take every prop of `Button`. To hold a step, call `event.preventDefault()` in `onClick`.
+
+<ApiTable of="controls" />
+
+To draw other controls, such as dots, use [useTour](/docs/components/use-tour).

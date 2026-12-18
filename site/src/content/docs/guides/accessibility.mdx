@@ -1,0 +1,26 @@
+---
+title: Accessibility
+description: What the parts do for you, and what is left to you.
+---
+
+## Keyboard
+
+| Key                       | What it does                                                   |
+| ------------------------- | -------------------------------------------------------------- |
+| `Tab`                     | Moves in the card, and in interactive steps in the element too |
+| `ArrowRight`, `ArrowLeft` | Next and back. They swap in right to left pages                |
+| `Escape`                  | Skips the tour, unless `skippable` is false                    |
+
+Arrows keep their own job inside of text fields, sliders and tabs.
+
+## Already done
+
+- The card is a dialog with the name and the description of the step.
+- The focus goes to the card, and returns to where it was at the end.
+- Movement stops for people who prefer less motion, and GIFs start paused.
+
+## Left to you
+
+- Write an `alt` that says what the image shows.
+- Translate the texts of the buttons, and `playLabel` and `pauseLabel`.
+- Keep `skippable` on. A tour nobody can leave is a wall.

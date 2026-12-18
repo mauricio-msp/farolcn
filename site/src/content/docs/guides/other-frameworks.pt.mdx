@@ -1,0 +1,58 @@
+---
+title: Outros frameworks
+description: Use a versão vanilla em Vue, Svelte e Angular.
+---
+
+As peças de componente são para React. Em outros frameworks, use o `createTour` da [versão vanilla](/docs/basics/vanilla). Chame `stop()` quando o componente sair da página.
+
+<InstallVanilla />
+
+```vue title="Vue"
+<script setup>
+import { onBeforeUnmount } from 'vue'
+import { createTour } from 'tourcn'
+
+const tour = createTour({ steps: [{ target: '#save', title: 'Save here' }] })
+
+onBeforeUnmount(() => tour.stop())
+</script>
+
+<template>
+  <button id="save">Save</button>
+  <button @click="tour.start()">Help</button>
+</template>
+```
+
+```svelte title="Svelte"
+<script>
+  import { onDestroy } from 'svelte'
+  import { createTour } from 'tourcn'
+
+  const tour = createTour({ steps: [{ target: '#save', title: 'Save here' }] })
+
+  onDestroy(() => tour.stop())
+</script>
+
+<button id="save">Save</button>
+<button onclick={() => tour.start()}>Help</button>
+```
+
+```ts title="Angular"
+import { Component, type OnDestroy } from '@angular/core'
+import { createTour } from 'tourcn'
+
+@Component({
+  selector: 'app-editor',
+  template: `
+    <button id="save">Save</button>
+    <button (click)="tour.start()">Help</button>
+  `,
+})
+export class Editor implements OnDestroy {
+  tour = createTour({ steps: [{ target: '#save', title: 'Save here' }] })
+
+  ngOnDestroy() {
+    this.tour.stop()
+  }
+}
+```

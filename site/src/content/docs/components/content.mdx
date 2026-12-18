@@ -1,0 +1,33 @@
+---
+title: TourContent
+description: The card, with its title, description and examples.
+---
+
+<Example name="snippets" />
+
+## Anatomy
+
+```tsx
+<TourContent>
+  <TourHeader>
+    <TourTitle />
+    <TourDescription />
+  </TourHeader>
+
+  <TourExamples>
+    <TourExample />
+  </TourExamples>
+
+  <TourFooter />
+</TourContent>
+```
+
+`TourTitle` is required: it is the name of the dialog for screen readers. Between the parts you can put anything, such as a form or a checklist.
+
+## Props
+
+`TourContent`, `TourHeader`, `TourTitle`, `TourDescription`, `TourExamples` and `TourFooter` take the props of the element they render, with `className` for your changes.
+
+### TourExample
+
+<ApiTable of="example" />

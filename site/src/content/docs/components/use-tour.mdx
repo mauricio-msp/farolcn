@@ -1,0 +1,30 @@
+---
+title: useTour
+description: Read and move a tour from any component.
+---
+
+The dots in this example are a small component that uses the hook.
+
+<Example name="from-data" />
+
+## Use
+
+Call it under `TourProvider`, with the id of the tour. Inside of `Tour`, the id is not needed.
+
+```tsx
+import { useTour } from '@/hooks/use-tour'
+
+export function HelpMenu() {
+  const { isOpen, start } = useTour('welcome')
+
+  return (
+    <button disabled={isOpen} onClick={() => start()}>
+      Show me around
+    </button>
+  )
+}
+```
+
+## What it returns
+
+<ApiTable of="hook" />

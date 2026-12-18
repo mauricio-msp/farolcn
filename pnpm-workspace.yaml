@@ -1,0 +1,10 @@
+packages:
+  - packages/*
+  - site
+
+ignoredBuiltDependencies:
+  - sharp
+  - unrs-resolver
+
+overrides:
+  playwright-core: 1.66.0

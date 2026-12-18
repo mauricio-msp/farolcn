@@ -1,0 +1,35 @@
+---
+title: Controles
+description: Progresso, pular, voltar e avançar.
+---
+
+<Example name="basic" />
+
+## Anatomia
+
+```tsx
+<TourFooter>
+  <TourProgress />
+  <TourSkip />
+  <TourPrevious />
+  <TourNext />
+</TourFooter>
+```
+
+Dá para usar o mesmo rodapé em todos os passos. O `TourPrevious` some no primeiro passo, o `TourSkip` some no último, e o `TourNext` muda o texto ali.
+
+## Seus próprios textos
+
+```tsx
+<TourProgress>{(current, total) => `${current}/${total}`}</TourProgress>
+<TourSkip>Not now</TourSkip>
+<TourNext finish="Start working">Continue</TourNext>
+```
+
+## Props
+
+Os botões aceitam todas as props do `Button`. Para segurar um passo, chame `event.preventDefault()` no `onClick`.
+
+<ApiTable of="controls" />
+
+Para desenhar outros controles, como pontos, use o [useTour](/docs/components/use-tour).

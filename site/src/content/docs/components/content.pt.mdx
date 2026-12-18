@@ -1,0 +1,33 @@
+---
+title: TourContent
+description: O card, com título, descrição e exemplos.
+---
+
+<Example name="snippets" />
+
+## Anatomia
+
+```tsx
+<TourContent>
+  <TourHeader>
+    <TourTitle />
+    <TourDescription />
+  </TourHeader>
+
+  <TourExamples>
+    <TourExample />
+  </TourExamples>
+
+  <TourFooter />
+</TourContent>
+```
+
+O `TourTitle` é obrigatório: ele é o nome do diálogo para leitores de tela. Entre as peças cabe qualquer coisa, como um formulário ou uma lista.
+
+## Props
+
+`TourContent`, `TourHeader`, `TourTitle`, `TourDescription`, `TourExamples` e `TourFooter` aceitam as props do elemento que renderizam, com `className` para as suas mudanças.
+
+### TourExample
+
+<ApiTable of="example" />

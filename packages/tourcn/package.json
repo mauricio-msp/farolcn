@@ -1,0 +1,79 @@
+{
+  "name": "tourcn",
+  "version": "0.1.0",
+  "description": "Guided tours in vanilla JS, with no dependencies. React components are in the registry.",
+  "keywords": [
+    "angular",
+    "guide",
+    "onboarding",
+    "product-tour",
+    "react",
+    "svelte",
+    "tour",
+    "vue",
+    "walkthrough"
+  ],
+  "homepage": "https://github.com/mauricio-msp/tourcn#readme",
+  "bugs": "https://github.com/mauricio-msp/tourcn/issues",
+  "license": "MIT",
+  "author": "Mauricio Porfirio",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mauricio-msp/tourcn.git",
+    "directory": "packages/tourcn"
+  },
+  "files": [
+    "dist"
+  ],
+  "type": "module",
+  "sideEffects": false,
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "unpkg": "./dist/tourcn.iife.js",
+  "jsdelivr": "./dist/tourcn.iife.js",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "scripts": {
+    "build": "tsdown",
+    "typecheck": "tsc --noEmit",
+    "size": "size-limit",
+    "test": "pnpm build && vitest run",
+    "test:unit": "vitest run --project unit",
+    "test:browser": "vitest run --project browser",
+    "test:frameworks": "pnpm build && vitest run --project frameworks",
+    "prepublishOnly": "pnpm build && publint"
+  },
+  "devDependencies": {
+    "@angular/common": "^22.3.4",
+    "@angular/compiler": "^22.3.4",
+    "@angular/core": "^22.3.4",
+    "@angular/platform-browser": "^22.3.4",
+    "@size-limit/file": "^14.3.0",
+    "@sveltejs/vite-plugin-svelte": "^7.3.3",
+    "@types/node": "^24.19.5",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "@vitest/browser-playwright": "^5.1.2",
+    "axe-core": "^4.14.1",
+    "playwright": "1.66.0",
+    "publint": "^0.3.25",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "rxjs": "^7.8.2",
+    "size-limit": "^14.3.0",
+    "svelte": "^5.61.1",
+    "tsdown": "^0.23.10",
+    "typescript": "^5",
+    "vite": "^8.4.4",
+    "vitest": "^5.1.2",
+    "vue": "^3.5.48"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

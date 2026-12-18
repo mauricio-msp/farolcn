@@ -1,0 +1,76 @@
+---
+title: Páginas e rotas
+description: Um tour que passa por várias páginas.
+---
+
+Ponha o provider e o tour no layout, para eles ficarem enquanto a página muda.
+
+```tsx title="app/layout.tsx"
+<TourProvider>
+  {children}
+  <ProductTour />
+</TourProvider>
+```
+
+Cada passo abre a própria página no `before`. Depois ele espera o elemento aparecer.
+
+```tsx title="components/product-tour.tsx"
+'use client'
+
+import { useRouter } from 'next/navigation'
+
+export function ProductTour() {
+  const router = useRouter()
+
+  return (
+    <Tour id="product">
+      <TourOverlay />
+
+      <TourStep target="#reports" before={() => router.push('/')}>
+        ...
+      </TourStep>
+
+      <TourStep target="#export" before={() => router.push('/reports')} waitFor={8000}>
+        ...
+      </TourStep>
+    </Tour>
+  )
+}
+```
+
+Informe a página em todos os passos, não só no que muda. Assim o Voltar também funciona.
+
+## Vite e React Router
+
+A mesma ideia. O tour fica dentro do router, porque usa o `useNavigate`.
+
+```tsx title="src/main.tsx"
+<BrowserRouter>
+  <TourProvider>
+    <App />
+    <ProductTour />
+  </TourProvider>
+</BrowserRouter>
+```
+
+```tsx title="src/components/product-tour.tsx"
+import { useNavigate } from 'react-router'
+
+export function ProductTour() {
+  const navigate = useNavigate()
+
+  return (
+    <Tour id="product">
+      <TourOverlay />
+
+      <TourStep target="#reports" before={() => navigate('/')}>
+        ...
+      </TourStep>
+
+      <TourStep target="#export" before={() => navigate('/reports')} waitFor={8000}>
+        ...
+      </TourStep>
+    </Tour>
+  )
+}
+```

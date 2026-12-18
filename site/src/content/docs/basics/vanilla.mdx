@@ -1,0 +1,85 @@
+---
+title: Vanilla JS
+description: The same tour without React, in one file.
+---
+
+`createTour` uses the same engine as the React components and draws the card by itself. You describe the steps as data.
+
+<VanillaPreview />
+
+## Copy the file
+
+[Download tour.js](/vanilla/tour.js) and put it next to your page. It has no dependencies and needs no build.
+
+<SourceFile name="index.html" />
+
+## With a bundler
+
+<InstallVanilla />
+
+```js
+import { createTour } from 'tourcn'
+
+const tour = createTour({
+  steps: [
+    {
+      target: '#new-note',
+      title: 'Write something',
+      description: 'A note is saved while you type.',
+    },
+    {
+      target: '[data-tour="search"]',
+      title: 'Find it later',
+      examples: ['groceries', { label: 'By tag', text: '#work', code: true }],
+    },
+  ],
+})
+
+document.querySelector('#help').addEventListener('click', () => tour.start())
+```
+
+Nothing runs on the server, so it is safe to import it in a file that also renders there.
+
+## Options
+
+<ApiTable of="vanillaOptions" />
+
+## Step
+
+A step also takes every prop of [TourStep](/docs/components/step#props), such as `target`, `placement`, `before` and `after`.
+
+<ApiTable of="vanillaStep" />
+
+## Methods
+
+<ApiTable of="vanillaTour" />
+
+## Events
+
+<ApiTable of="vanillaEvents" />
+
+## Look
+
+The card lives in a shadow root, so the CSS of the page does not reach it. Use the variables, or `::part` for the rest. The parts are `card`, `title`, `description`, `examples`, `example`, `footer`, `progress` and `button`.
+
+```css
+:root {
+  --tourcn-primary: #1d4ed8;
+  --tourcn-radius: 6px;
+  --tourcn-width: 320px;
+}
+
+[data-tourcn]::part(title) {
+  font-size: 18px;
+}
+```
+
+## Language
+
+The package has the button texts in English and Portuguese. In the copied file, use `tourcn.ptBR`.
+
+```js
+import { createTour, ptBR } from 'tourcn'
+
+const tour = createTour({ labels: ptBR, steps })
+```

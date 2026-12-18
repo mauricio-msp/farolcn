@@ -1,0 +1,21 @@
+---
+title: Styling
+description: It uses your theme, and the rest is Tailwind.
+---
+
+<Example name="styled" />
+
+The card uses `popover`, `border`, `muted` and your `Button`, so it follows your theme and your dark mode.
+
+## One tour
+
+Use `className` on any part. `TourOverlay` also takes `ringClassName`.
+
+## Every tour
+
+Edit `components/ui/tour.tsx`. The file is yours. Each part has a `data-slot`, such as `tour-content` or `tour-next`, if you prefer to write CSS.
+
+<Warning>
+  Do not change the position classes of `TourContent` (`fixed top-0 left-0`). The engine moves the
+  card from that corner.
+</Warning>

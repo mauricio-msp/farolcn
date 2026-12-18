@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>tourcn in vanilla JS</title>
+
+    <style>
+      :root {
+        --tourcn-primary: #c2410c;
+      }
+
+      body {
+        padding: 24px;
+        font-family: system-ui, sans-serif;
+      }
+
+      button,
+      input {
+        padding: 6px 12px;
+        font: inherit;
+      }
+    </style>
+  </head>
+
+  <body>
+    <main>
+      <h1>Notes</h1>
+      <button id="new-note">New note</button>
+      <input data-tour="search" type="search" aria-label="Search notes" placeholder="Search" />
+      <button id="help">Help</button>
+    </main>
+
+    <script src="/vanilla/tour.js"></script>
+
+    <script>
+      const tour = tourcn.createTour({
+        steps: [
+          {
+            target: '#new-note',
+            title: 'Write something',
+            description: 'A note is saved while you type.',
+          },
+          {
+            target: '[data-tour="search"]',
+            title: 'Find it later',
+            examples: ['groceries', { label: 'By tag', text: '#work', code: true }],
+          },
+        ],
+      })
+
+      document.querySelector('#help').addEventListener('click', () => tour.start())
+    </script>
+  </body>
+</html>

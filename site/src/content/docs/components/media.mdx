@@ -1,0 +1,28 @@
+---
+title: TourMedia
+description: An image, a GIF or a video inside of the card.
+---
+
+<Example name="welcome" />
+
+## Anatomy
+
+```tsx
+<TourContent>
+  <TourMedia src="/new-order.gif" alt="Creating an order" width={640} height={360} />
+  <TourHeader />
+  <TourFooter />
+</TourContent>
+```
+
+The extension of the file decides how to show it. If the address has no extension, set `type`.
+
+- **GIF:** has a button to pause, and starts paused for people who prefer less motion.
+- **Video:** plays without sound, in a loop, with controls.
+- **Missing file:** the media disappears and the text of the step stays.
+
+Give `width` and `height`, so the card does not jump while the file loads.
+
+## Props
+
+<ApiTable of="media" />

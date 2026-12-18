@@ -1,0 +1,71 @@
+---
+title: Instalação
+description: Um comando, ou três arquivos para copiar.
+---
+
+Você precisa de React 19, Tailwind CSS v4 e [shadcn/ui](https://ui.shadcn.com/docs/installation). Funciona em Next.js e em Vite, com as versões Radix e Base UI do shadcn/ui.
+
+## Pela CLI
+
+Adicione o registro ao seu `components.json`. Só uma vez.
+
+<RegistryAdd />
+
+Depois adicione o tour.
+
+<Install />
+
+## Na mão
+
+Instale o `lucide-react`, adicione o `button` do shadcn/ui e copie estes três arquivos.
+
+<SourceFile name="components/ui/tour.tsx" />
+
+<SourceFile name="hooks/use-tour.ts" />
+
+<SourceFile name="lib/tour.ts" />
+
+## Seu primeiro tour
+
+Este é o `app/page.tsx` no Next.js, ou o `src/App.tsx` no Vite.
+
+```tsx
+import {
+  Tour,
+  TourContent,
+  TourDescription,
+  TourFooter,
+  TourNext,
+  TourOverlay,
+  TourProvider,
+  TourStep,
+  TourTitle,
+  TourTrigger,
+} from '@/components/ui/tour'
+
+export default function Page() {
+  return (
+    <TourProvider>
+      <button id="new-project">New project</button>
+      <TourTrigger tour="welcome">Take the tour</TourTrigger>
+
+      <Tour id="welcome">
+        <TourOverlay />
+
+        <TourStep target="#new-project">
+          <TourContent>
+            <TourTitle>Create a project</TourTitle>
+            <TourDescription>Everything starts here.</TourDescription>
+
+            <TourFooter>
+              <TourNext />
+            </TourFooter>
+          </TourContent>
+        </TourStep>
+      </Tour>
+    </TourProvider>
+  )
+}
+```
+
+Em uma aplicação de verdade, ponha o `TourProvider` no layout raiz, ou em volta do `<App />` no `src/main.tsx` do Vite. Assim, qualquer página abre qualquer tour.

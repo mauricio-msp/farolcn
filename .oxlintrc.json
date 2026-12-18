@@ -1,0 +1,45 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "plugins": ["react", "typescript", "jsx-a11y", "nextjs", "import"],
+  "categories": {
+    "correctness": "error",
+    "suspicious": "warn"
+  },
+  "rules": {
+    "react/react-in-jsx-scope": "off",
+    "import/no-unassigned-import": "off",
+    "react/iframe-missing-sandbox": "off",
+    "react/exhaustive-deps": "error"
+  },
+  "ignorePatterns": [
+    "**/dist",
+    "**/.next",
+    "**/.registry",
+    "**/node_modules",
+    "site/public",
+    "site/src/components/ui/*",
+    "!site/src/components/ui/tour.tsx"
+  ],
+  "overrides": [
+    {
+      "files": ["site/src/components/scroll-region.tsx"],
+      "rules": {
+        "jsx-a11y/prefer-tag-over-role": "off"
+      }
+    },
+    {
+      "files": ["site/src/components/mdx.tsx"],
+      "rules": {
+        "jsx-a11y/anchor-has-content": "off"
+      }
+    },
+    {
+      "files": ["site/src/components/ui/tour.tsx"],
+      "rules": {
+        "nextjs/no-img-element": "off",
+        "jsx-a11y/prefer-tag-over-role": "off",
+        "jsx-a11y/media-has-caption": "off"
+      }
+    }
+  ]
+}

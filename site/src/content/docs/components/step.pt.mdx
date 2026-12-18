@@ -1,0 +1,39 @@
+---
+title: TourStep
+description: Para qual elemento apontar, e o que fazer em volta dele.
+---
+
+<Example name="waiting" />
+
+## Anatomia
+
+```tsx
+<TourStep target="#new-project">
+  <TourContent />
+</TourStep>
+```
+
+## Alvos
+
+```tsx
+<TourStep target="#new-project" />
+<TourStep target="[data-tour=search]" />
+<TourStep target={listRef} />
+<TourStep target={() => document.querySelector('table')?.rows[1]} />
+<TourStep />
+```
+
+Um seletor, uma ref ou uma função. Sem alvo, o card abre no meio da tela. Os seletores olham a página inteira, e vale o primeiro elemento visível.
+
+<Warning>
+  Prefira atributos `data-tour` a classes. Uma classe muda com o design, e o tour perderia o alvo
+  sem ninguém perceber.
+</Warning>
+
+## Quando o elemento ainda não existe
+
+O `before` roda primeiro. Depois o passo espera pelo elemento, por `waitFor` milissegundos. Se ele não vier, o `missing` decide: `skip` vai para o próximo passo, `center` mostra o card no meio, e `stop` encerra o tour.
+
+## Props
+
+<ApiTable of="step" />

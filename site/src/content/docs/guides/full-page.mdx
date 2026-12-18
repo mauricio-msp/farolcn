@@ -1,0 +1,41 @@
+---
+title: Full page
+description: Present a whole page, one section at a time.
+---
+
+The [home page](/) of this site has one. Choose "Take the tour" there: it opens in the middle, then goes through the header, the install command, the examples and the footer.
+
+## How it works
+
+Point at sections instead of buttons. The page scrolls to each one, and a section taller than the screen is shown from its top.
+
+```tsx
+<main>
+  <section id="summary">...</section>
+  <section id="sales">...</section>
+</main>
+
+<Tour id="page" autoStart="once" padding={8} radius={12}>
+  <TourOverlay />
+
+  {SECTIONS.map(({ target, title }) => (
+    <TourStep key={title} target={target}>
+      ...
+    </TourStep>
+  ))}
+</Tour>
+```
+
+- **Start without a target.** The first card opens in the middle and says what the page is for.
+- **Follow the page from top to bottom.** The scroll then goes in one direction only.
+- **Keep it at five or six sections.** Leave the details to other tours.
+- **Go back to the top at the end.** The focus returns to the button that opened the tour, so `onEnd` scrolls up to it.
+- **Open it once.** `autoStart="once"` shows it on the first visit. Keep a button for the people who want to see it again.
+
+## The code of the home page
+
+The steps are a list, so a new section is one more item. `useTranslate` is from this site: without translations, write the texts directly.
+
+<SourceFile name="components/home-tour.tsx" />
+
+If the header of your page is fixed, set `scroll-padding-top` on `html` with its height. Tall sections then stop below it.

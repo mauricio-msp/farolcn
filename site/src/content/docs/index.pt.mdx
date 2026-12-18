@@ -1,0 +1,43 @@
+---
+title: Introdução
+description: Tours guiados feitos de peças pequenas que são suas.
+---
+
+Um tour aponta para elementos da sua aplicação, um por vez, e diz algo sobre cada um. O tourcn entrega as peças para montar isso. Como no shadcn/ui, o código vai para o seu projeto, usa o seu `Button` e as suas cores, e você muda o que quiser.
+
+<Example name="basic" />
+
+## Como é construído
+
+```text
+TourProvider
+├── TourTrigger
+└── Tour
+    ├── TourOverlay
+    └── TourStep
+        └── TourContent
+            ├── TourMedia
+            ├── TourHeader
+            │   ├── TourTitle
+            │   └── TourDescription
+            ├── TourExamples
+            │   └── TourExample
+            └── TourFooter
+                ├── TourProgress
+                ├── TourSkip
+                ├── TourPrevious
+                └── TourNext
+```
+
+Só `TourProvider`, `Tour`, `TourStep`, `TourContent` e `TourTitle` são necessários. Use os outros onde ajudarem.
+
+## O que vem junto
+
+- **Um provider.** O `TourProvider` guarda o estado, então um botão em qualquer lugar pode abrir um tour.
+- **Um hook.** O [useTour](/docs/components/use-tour) lê esse estado e move o tour.
+- **Alvos de qualquer tipo.** Um id, um data attribute, uma ref ou uma função.
+- **Um motor só.** O `lib/tour.ts` encontra, ilumina e acompanha os elementos. Ele não conhece o React, e a [versão vanilla](/docs/basics/vanilla) também roda nele.
+
+## Comece
+
+[Instale](/docs/basics/installation), ou entregue a [skill](/docs/basics/agent-skill) para o seu agente de código.

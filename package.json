@@ -1,0 +1,24 @@
+{
+  "name": "tourcn-workspace",
+  "version": "0.0.0",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "dev": "pnpm --filter tourcn build && pnpm --filter site dev",
+    "build": "pnpm --filter tourcn build && pnpm --filter site build",
+    "lint": "oxlint --deny-warnings",
+    "format": "oxfmt .",
+    "format:check": "oxfmt --check .",
+    "typecheck": "pnpm -r typecheck",
+    "test": "pnpm --filter tourcn test && pnpm --filter site test",
+    "test:e2e": "pnpm --filter site test:e2e",
+    "size": "pnpm --filter tourcn size",
+    "test:install": "pnpm --filter tourcn build && pnpm --filter site test:install"
+  },
+  "devDependencies": {
+    "oxfmt": "^0.83.0",
+    "oxlint": "^1.98.0"
+  },
+  "packageManager": "pnpm@10.19.0"
+}

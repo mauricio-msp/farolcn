@@ -1,0 +1,76 @@
+---
+title: Pages and routes
+description: One tour that goes through many pages.
+---
+
+Put the provider and the tour in the layout, so they stay while the page changes.
+
+```tsx title="app/layout.tsx"
+<TourProvider>
+  {children}
+  <ProductTour />
+</TourProvider>
+```
+
+Each step opens its own page in `before`. Then it waits for the element to appear.
+
+```tsx title="components/product-tour.tsx"
+'use client'
+
+import { useRouter } from 'next/navigation'
+
+export function ProductTour() {
+  const router = useRouter()
+
+  return (
+    <Tour id="product">
+      <TourOverlay />
+
+      <TourStep target="#reports" before={() => router.push('/')}>
+        ...
+      </TourStep>
+
+      <TourStep target="#export" before={() => router.push('/reports')} waitFor={8000}>
+        ...
+      </TourStep>
+    </Tour>
+  )
+}
+```
+
+Give every step its page, not only the one that changes it. That way Back works too.
+
+## Vite and React Router
+
+The same idea. The tour goes inside of the router, because it uses `useNavigate`.
+
+```tsx title="src/main.tsx"
+<BrowserRouter>
+  <TourProvider>
+    <App />
+    <ProductTour />
+  </TourProvider>
+</BrowserRouter>
+```
+
+```tsx title="src/components/product-tour.tsx"
+import { useNavigate } from 'react-router'
+
+export function ProductTour() {
+  const navigate = useNavigate()
+
+  return (
+    <Tour id="product">
+      <TourOverlay />
+
+      <TourStep target="#reports" before={() => navigate('/')}>
+        ...
+      </TourStep>
+
+      <TourStep target="#export" before={() => navigate('/reports')} waitFor={8000}>
+        ...
+      </TourStep>
+    </Tour>
+  )
+}
+```

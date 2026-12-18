@@ -1,0 +1,23 @@
+---
+title: TourOverlay
+description: A camada escura, e o anel em volta do elemento.
+---
+
+<Example name="styled" />
+
+## Anatomia
+
+```tsx
+<Tour id="welcome">
+  <TourOverlay className="bg-black/40" ringClassName="border-primary" />
+  <TourStep />
+</Tour>
+```
+
+Um overlay serve para todos os passos do tour. Sem ele, só o card aparece, e a página continua utilizável.
+
+## Props
+
+<ApiTable of="overlay" />
+
+O tamanho e a forma do destaque vêm de `padding` e `radius`, no `Tour` ou em um `TourStep`.
