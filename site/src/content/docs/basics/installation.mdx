@@ -1,23 +1,23 @@
 ---
-title: Installation
-description: One command, or three files to copy.
+title: Instalação
+description: Um comando, ou três arquivos para copiar.
 ---
 
-You need React 19, Tailwind CSS v4 and [shadcn/ui](https://ui.shadcn.com/docs/installation). It works in Next.js and in Vite, with the Radix and the Base UI versions of shadcn/ui.
+Você precisa de React 19, Tailwind CSS v4 e [shadcn/ui](https://ui.shadcn.com/docs/installation). Funciona em Next.js e em Vite, com as versões Radix e Base UI do shadcn/ui.
 
-## With the CLI
+## Pela CLI
 
-Add the registry to your `components.json`. You do it once.
+Adicione o registro ao seu `components.json`. Só uma vez.
 
 <RegistryAdd />
 
-Then add the tour.
+Depois adicione o tour.
 
 <Install />
 
-## By hand
+## Na mão
 
-Install `lucide-react`, add the shadcn/ui `button`, and copy these three files.
+Instale o `lucide-react`, adicione o `button` do shadcn/ui e copie estes três arquivos.
 
 <SourceFile name="components/ui/tour.tsx" />
 
@@ -25,9 +25,9 @@ Install `lucide-react`, add the shadcn/ui `button`, and copy these three files.
 
 <SourceFile name="lib/tour.ts" />
 
-## Your first tour
+## Seu primeiro tour
 
-This is `app/page.tsx` in Next.js, or `src/App.tsx` in Vite.
+Este é o `app/page.tsx` no Next.js, ou o `src/App.tsx` no Vite.
 
 ```tsx
 import {
@@ -68,4 +68,4 @@ export default function Page() {
 }
 ```
 
-In a real app, put `TourProvider` in the root layout, or around `<App />` in the `src/main.tsx` of Vite. Any page can then open any tour.
+Em uma aplicação de verdade, ponha o `TourProvider` no layout raiz, ou em volta do `<App />` no `src/main.tsx` do Vite. Assim, qualquer página abre qualquer tour.

@@ -1,9 +1,9 @@
 ---
-title: Páginas e rotas
-description: Um tour que passa por várias páginas.
+title: Pages and routes
+description: One tour that goes through many pages.
 ---
 
-Ponha o provider e o tour no layout, para eles ficarem enquanto a página muda.
+Put the provider and the tour in the layout, so they stay while the page changes.
 
 ```tsx title="app/layout.tsx"
 <TourProvider>
@@ -12,7 +12,7 @@ Ponha o provider e o tour no layout, para eles ficarem enquanto a página muda.
 </TourProvider>
 ```
 
-Cada passo abre a própria página no `before`. Depois ele espera o elemento aparecer.
+Each step opens its own page in `before`. Then it waits for the element to appear.
 
 ```tsx title="components/product-tour.tsx"
 'use client'
@@ -38,11 +38,11 @@ export function ProductTour() {
 }
 ```
 
-Informe a página em todos os passos, não só no que muda. Assim o Voltar também funciona.
+Give every step its page, not only the one that changes it. That way Back works too.
 
-## Vite e React Router
+## Vite and React Router
 
-A mesma ideia. O tour fica dentro do router, porque usa o `useNavigate`.
+The same idea. The tour goes inside of the router, because it uses `useNavigate`.
 
 ```tsx title="src/main.tsx"
 <BrowserRouter>

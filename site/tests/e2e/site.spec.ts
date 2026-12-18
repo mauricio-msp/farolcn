@@ -7,12 +7,12 @@ const docs = readdirSync('src/content/docs', { recursive: true, encoding: 'utf8'
   .filter((file) => file.endsWith('.mdx'))
   .map((file) => {
     const path = file.replaceAll('\\', '/')
-    const prefix = path.endsWith('.pt.mdx') ? '/pt/docs/' : '/docs/'
+    const prefix = path.endsWith('.en.mdx') ? '/en/docs/' : '/docs/'
 
-    return `${prefix}${path}`.replace(/(\.pt)?\.mdx$/, '').replace(/\/index$/, '')
+    return `${prefix}${path}`.replace(/(\.en)?\.mdx$/, '').replace(/\/index$/, '')
   })
 
-const pages = ['/', '/pt', '/examples', '/pt/examples', ...docs]
+const pages = ['/', '/en', '/examples', '/en/examples', ...docs]
 
 const examples = [
   { name: 'basic', titles: ['Create a project', 'Find it later', 'All in one list'] },
@@ -67,7 +67,7 @@ for (const path of pages) {
 
 for (const { name, titles, next = 'Next', finish = 'Finish' } of examples) {
   test(`the ${name} example runs from start to finish`, async ({ page }) => {
-    await page.goto(`/view/${name}`)
+    await page.goto(`/en/view/${name}`)
 
     for (const round of [1, 2]) {
       await openTour(page)
@@ -93,7 +93,7 @@ for (const { name, titles, next = 'Next', finish = 'Finish' } of examples) {
 }
 
 test('an interactive step moves on when the real button is used', async ({ page }) => {
-  await page.goto('/view/interactive')
+  await page.goto('/en/view/interactive')
   await openTour(page)
   await expect(tour(page).getByRole('heading', { name: 'Your turn' })).toBeVisible()
   await page.getByRole('button', { name: 'Add task' }).click()
@@ -103,7 +103,7 @@ test('an interactive step moves on when the real button is used', async ({ page 
 
 test('a GIF starts paused for people who prefer less motion', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' })
-  await page.goto('/view/welcome')
+  await page.goto('/en/view/welcome')
   await openTour(page)
   await expect(tour(page).locator('canvas')).toBeVisible()
   await tour(page).getByRole('button', { name: 'Play animation' }).click()
@@ -114,7 +114,7 @@ test('the cards of the examples fit a 320px screen', async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 568 })
 
   for (const { name } of examples) {
-    await page.goto(`/view/${name}`)
+    await page.goto(`/en/view/${name}`)
     await openTour(page)
     await expect(tour(page)).toBeVisible()
     await page.waitForTimeout(500)
@@ -129,7 +129,7 @@ test('the cards of the examples fit a 320px screen', async ({ page }) => {
 })
 
 test('the home page shows the install command and the previews', async ({ page }) => {
-  await page.goto('/pt')
+  await page.goto('/')
   await expect(page.getByText(/npx shadcn@latest add http.+\/r\/tour\.json/)).toBeVisible()
   await expect(page.getByRole('link', { name: 'GitHub' }).first()).toBeVisible()
   await expect(page.getByText('MIT © 2026 farolcn')).toBeVisible()
@@ -146,7 +146,7 @@ test('the home page shows the install command and the previews', async ({ page }
   }
 
   await page.getByRole('link', { name: 'Começar' }).click()
-  await expect(page).toHaveURL(/\/pt\/docs\/basics\/installation/)
+  await expect(page).toHaveURL(/localhost:\d+\/docs\/basics\/installation/)
 })
 
 test('the logo follows the theme, and the system when nothing was chosen', async ({ page }) => {
@@ -157,7 +157,7 @@ test('the logo follows the theme, and the system when nothing was chosen', async
       .evaluate((node) => getComputedStyle(node).getPropertyValue('--ink').trim().toLowerCase())
 
   await page.emulateMedia({ colorScheme: 'dark' })
-  await page.goto('/')
+  await page.goto('/en')
   await expect.poll(ink).toBe('#f4f4f2')
   await page.emulateMedia({ colorScheme: 'light' })
   await page.reload()
@@ -169,7 +169,7 @@ test('the logo follows the theme, and the system when nothing was chosen', async
 for (const width of [320, 1280]) {
   test(`the tour of the home page covers the whole page at ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 700 })
-    await page.goto('/pt')
+    await page.goto('/')
     await openTour(page)
 
     const steps = [
@@ -221,7 +221,7 @@ test('the registry and the skill are served', async ({ request }) => {
 
 test('a preview follows the theme of the page', async ({ page }) => {
   await page.emulateMedia({ colorScheme: 'light' })
-  await page.goto('/docs/components/tour')
+  await page.goto('/en/docs/components/tour')
 
   const preview = page.frameLocator('[data-example=basic] iframe')
 
@@ -232,7 +232,7 @@ test('a preview follows the theme of the page', async ({ page }) => {
 })
 
 test('searches and opens a page with the keyboard', async ({ page }) => {
-  await page.goto('/pt/docs')
+  await page.goto('/docs')
   await page.waitForLoadState('networkidle')
   await page.keyboard.press('Control+k')
 
@@ -241,7 +241,7 @@ test('searches and opens a page with the keyboard', async ({ page }) => {
   await dialog.getByRole('combobox').fill('TourMedia')
   await expect(dialog.getByRole('option').first()).toContainText('TourMedia')
   await page.keyboard.press('Enter')
-  await expect(page).toHaveURL(/\/pt\/docs\/components\/media/)
+  await expect(page).toHaveURL(/localhost:\d+\/docs\/components\/media/)
 })
 
 test('every internal link has a page and an anchor', async ({ page, request }) => {

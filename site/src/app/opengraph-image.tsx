@@ -3,7 +3,7 @@ import { ImageResponse } from 'next/og'
 import { logoPaths } from '@/lib/logo-paths'
 import { site } from '@/lib/site'
 
-export const alt = `${site.name}: guided tours you can make your own`
+export const alt = `${site.name}: tours guiados para deixar do seu jeito`
 export const size = { width: 1200, height: 630 }
 export const contentType = 'image/png'
 
@@ -61,11 +61,11 @@ export default function OpenGraphImage() {
 
       <div style={{ display: 'flex', flexDirection: 'column', gap: 28 }}>
         <div style={{ fontSize: 96, lineHeight: 1.05, letterSpacing: -4 }}>
-          Guided tours you can make your own
+          Tours guiados para deixar do seu jeito
         </div>
 
         <div style={{ fontSize: 34, color: '#666666' }}>
-          Components for React, and a version for vanilla JS
+          Componentes para React e uma versão em JS puro
         </div>
       </div>
     </div>,

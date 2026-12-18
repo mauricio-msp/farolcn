@@ -1,0 +1,52 @@
+---
+title: Tour
+description: The provider, one tour, and the button that opens it.
+---
+
+<Example name="basic" />
+
+## Anatomy
+
+```tsx
+<TourProvider>
+  <TourTrigger tour="welcome" />
+
+  <Tour id="welcome">
+    <TourOverlay />
+    <TourStep />
+    <TourStep />
+  </Tour>
+</TourProvider>
+```
+
+- `TourProvider` keeps the state of every tour. Put one in the root layout.
+- `Tour` is one tour. The steps run in the order they appear in it.
+- `TourTrigger` is your `Button`, and opens the tour it names.
+
+## Props
+
+### Tour
+
+<ApiTable of="tour" />
+
+### TourTrigger
+
+It takes every prop of `Button`, and one more.
+
+<ApiTable of="trigger" />
+
+## Know what happened
+
+```tsx
+<Tour
+  id="welcome"
+  onStepChange={(index) => track('tour_step', { index })}
+  onEnd={(reason, index) => track('tour_end', { reason, index })}
+>
+```
+
+The reason is `finish`, `skip`, or `stop` when the tour was closed by your code or left the page.
+
+## More than one tour
+
+Give each one its own id, under the same provider. Opening one closes the other.

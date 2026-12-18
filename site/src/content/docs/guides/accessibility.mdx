@@ -1,26 +1,26 @@
 ---
-title: Accessibility
-description: What the parts do for you, and what is left to you.
+title: Acessibilidade
+description: O que as peças fazem por você, e o que fica com você.
 ---
 
-## Keyboard
+## Teclado
 
-| Key                       | What it does                                                   |
-| ------------------------- | -------------------------------------------------------------- |
-| `Tab`                     | Moves in the card, and in interactive steps in the element too |
-| `ArrowRight`, `ArrowLeft` | Next and back. They swap in right to left pages                |
-| `Escape`                  | Skips the tour, unless `skippable` is false                    |
+| Tecla                     | O que faz                                                    |
+| ------------------------- | ------------------------------------------------------------ |
+| `Tab`                     | Move no card e, em passos interativos, também no elemento    |
+| `ArrowRight`, `ArrowLeft` | Avança e volta. Trocam em páginas da direita para a esquerda |
+| `Escape`                  | Pula o tour, a menos que `skippable` seja false              |
 
-Arrows keep their own job inside of text fields, sliders and tabs.
+As setas mantêm a função delas em campos de texto, sliders e abas.
 
-## Already done
+## Já feito
 
-- The card is a dialog with the name and the description of the step.
-- The focus goes to the card, and returns to where it was at the end.
-- Movement stops for people who prefer less motion, and GIFs start paused.
+- O card é um diálogo com o nome e a descrição do passo.
+- O foco vai para o card, e volta para onde estava no final.
+- O movimento para quando a pessoa prefere menos animação, e os GIFs começam pausados.
 
-## Left to you
+## Fica com você
 
-- Write an `alt` that says what the image shows.
-- Translate the texts of the buttons, and `playLabel` and `pauseLabel`.
-- Keep `skippable` on. A tour nobody can leave is a wall.
+- Escreva um `alt` que diga o que a imagem mostra.
+- Traduza os textos dos botões, e `playLabel` e `pauseLabel`.
+- Mantenha o `skippable` ligado. Um tour sem saída é uma parede.

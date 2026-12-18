@@ -1,0 +1,22 @@
+---
+title: Learn by doing
+description: Let people use the real element during a step.
+---
+
+<Example name="interactive" />
+
+## How it works
+
+With `interactive`, the lit element can be clicked and typed in. The rest of the page stays covered. Move the tour from your own handler, after the work is done.
+
+```tsx
+const { isOpen, index, next } = useTour('tasks')
+
+const addTask = () => {
+  saveTask()
+
+  if (isOpen && index === 0) void next()
+}
+```
+
+Keep a button in the card as well. Nobody should get stuck because they do not want to create something now.

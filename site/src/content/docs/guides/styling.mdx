@@ -1,21 +1,21 @@
 ---
-title: Styling
-description: It uses your theme, and the rest is Tailwind.
+title: Estilo
+description: Ele usa o seu tema, e o resto é Tailwind.
 ---
 
 <Example name="styled" />
 
-The card uses `popover`, `border`, `muted` and your `Button`, so it follows your theme and your dark mode.
+O card usa `popover`, `border`, `muted` e o seu `Button`, então segue o seu tema e o seu modo escuro.
 
-## One tour
+## Um tour
 
-Use `className` on any part. `TourOverlay` also takes `ringClassName`.
+Use `className` em qualquer peça. O `TourOverlay` também aceita `ringClassName`.
 
-## Every tour
+## Todos os tours
 
-Edit `components/ui/tour.tsx`. The file is yours. Each part has a `data-slot`, such as `tour-content` or `tour-next`, if you prefer to write CSS.
+Edite o `components/ui/tour.tsx`. O arquivo é seu. Cada peça tem um `data-slot`, como `tour-content` ou `tour-next`, se você prefere escrever CSS.
 
 <Warning>
-  Do not change the position classes of `TourContent` (`fixed top-0 left-0`). The engine moves the
-  card from that corner.
+  Não mude as classes de posição do `TourContent` (`fixed top-0 left-0`). O motor move o card a
+  partir desse canto.
 </Warning>

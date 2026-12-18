@@ -1,25 +1,25 @@
 ---
-title: First visit
-description: Open a tour by itself, only once.
+title: Primeira visita
+description: Abra um tour sozinho, uma vez só.
 ---
 
 ```tsx
 <Tour id="welcome" autoStart="once">
 ```
 
-After the person finishes or skips, the browser remembers it under the `id` of the tour. Change the id, for example to `welcome-2`, to show a new version to everyone.
+Depois que a pessoa finaliza ou pula, o navegador lembra disso pelo `id` do tour. Mude o id, por exemplo para `welcome-2`, para mostrar uma versão nova a todos.
 
-## Show it again
+## Mostre de novo
 
-A `TourTrigger` always opens the tour. `reset` makes it open by itself again on the next visit.
+Um `TourTrigger` sempre abre o tour. O `reset` faz ele voltar a abrir sozinho na próxima visita.
 
 ```tsx
 const { reset, start } = useTour('welcome')
 ```
 
-## Remember it in the account
+## Lembre na conta
 
-The browser forgets when the person changes computer. If you have an account, save it there.
+O navegador esquece quando a pessoa troca de computador. Se existe uma conta, salve nela.
 
 ```tsx
 <Tour

@@ -1,13 +1,13 @@
 ---
-title: Dialogs
-description: Steps inside of dialogs, sheets and menus.
+title: Diálogos
+description: Passos dentro de diálogos, painéis e menus.
 ---
 
 <Example name="dialog" />
 
-## Open and close it
+## Abra e feche
 
-Keep the open state in React. `before` opens the dialog and `after` closes it, in both directions and also when the tour ends in the middle.
+Guarde o estado de aberto no React. O `before` abre o diálogo e o `after` fecha, nos dois sentidos e também quando o tour acaba no meio.
 
 ```tsx
 <TourStep
@@ -17,4 +17,4 @@ Keep the open state in React. `before` opens the dialog and `after` closes it, i
 >
 ```
 
-The tour moves into the dialog, above it, and the focus goes to the card. Using the card does not close the dialog. This is tested with Radix and Base UI.
+O tour entra no diálogo, por cima dele, e o foco vai para o card. Usar o card não fecha o diálogo. Isso é testado com Radix e Base UI.

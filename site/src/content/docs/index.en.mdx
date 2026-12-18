@@ -1,0 +1,43 @@
+---
+title: Introduction
+description: Guided tours made of small parts that you own.
+---
+
+A tour points at elements of your app, one at a time, and says something about each one. farolcn gives you the parts to build it. Like shadcn/ui, the code goes to your project, uses your `Button` and your colors, and you change what you want.
+
+<Example name="basic" />
+
+## How it is built
+
+```text
+TourProvider
+├── TourTrigger
+└── Tour
+    ├── TourOverlay
+    └── TourStep
+        └── TourContent
+            ├── TourMedia
+            ├── TourHeader
+            │   ├── TourTitle
+            │   └── TourDescription
+            ├── TourExamples
+            │   └── TourExample
+            └── TourFooter
+                ├── TourProgress
+                ├── TourSkip
+                ├── TourPrevious
+                └── TourNext
+```
+
+Only `TourProvider`, `Tour`, `TourStep`, `TourContent` and `TourTitle` are needed. Add the others where they help.
+
+## What you get
+
+- **A provider.** `TourProvider` holds the state, so a button anywhere can open a tour.
+- **A hook.** [useTour](/docs/components/use-tour) reads that state and moves the tour.
+- **Targets of any kind.** An id, a data attribute, a ref or a function.
+- **One engine.** `lib/tour.ts` finds, lights up and follows the elements. It knows nothing about React, and the [vanilla version](/docs/basics/vanilla) runs on it too.
+
+## Start
+
+[Install it](/docs/basics/installation), or give the [skill](/docs/basics/agent-skill) to your coding agent.

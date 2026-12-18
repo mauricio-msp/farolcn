@@ -1,0 +1,39 @@
+---
+title: TourStep
+description: Which element to point at, and what to do around it.
+---
+
+<Example name="waiting" />
+
+## Anatomy
+
+```tsx
+<TourStep target="#new-project">
+  <TourContent />
+</TourStep>
+```
+
+## Targets
+
+```tsx
+<TourStep target="#new-project" />
+<TourStep target="[data-tour=search]" />
+<TourStep target={listRef} />
+<TourStep target={() => document.querySelector('table')?.rows[1]} />
+<TourStep />
+```
+
+A selector, a ref or a function. Without a target, the card opens in the middle of the screen. Selectors look at the whole page, and the first visible element wins.
+
+<Warning>
+  Prefer `data-tour` attributes to classes. A class changes with the design, and the tour would lose
+  its target without anyone noticing.
+</Warning>
+
+## When the element is not there yet
+
+`before` runs first. Then the step waits for the element, for `waitFor` milliseconds. If it never comes, `missing` decides: `skip` goes to the next step, `center` shows the card in the middle, and `stop` ends the tour.
+
+## Props
+
+<ApiTable of="step" />

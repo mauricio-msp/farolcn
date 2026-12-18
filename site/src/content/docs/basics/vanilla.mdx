@@ -1,19 +1,19 @@
 ---
 title: Vanilla JS
-description: The same tour without React, in one file.
+description: O mesmo tour sem React, em um arquivo.
 ---
 
-`createTour` uses the same engine as the React components and draws the card by itself. You describe the steps as data.
+O `createTour` usa o mesmo motor dos componentes React e desenha o card sozinho. Você descreve os passos como dados.
 
 <VanillaPreview />
 
-## Copy the file
+## Copie o arquivo
 
-[Download tour.js](/vanilla/tour.js) and put it next to your page. It has no dependencies and needs no build.
+[Baixe o tour.js](/vanilla/tour.js) e coloque ao lado da sua página. Ele não tem dependências e não precisa de build.
 
 <SourceFile name="index.html" />
 
-## With a bundler
+## Com um bundler
 
 <InstallVanilla />
 
@@ -38,29 +38,29 @@ const tour = createTour({
 document.querySelector('#help').addEventListener('click', () => tour.start())
 ```
 
-Nothing runs on the server, so it is safe to import it in a file that also renders there.
+Nada roda no servidor, então é seguro importar em um arquivo que também renderiza lá.
 
-## Options
+## Opções
 
 <ApiTable of="vanillaOptions" />
 
-## Step
+## Passo
 
-A step also takes every prop of [TourStep](/docs/components/step#props), such as `target`, `placement`, `before` and `after`.
+Um passo também aceita todas as props do [TourStep](/docs/components/step#props), como `target`, `placement`, `before` e `after`.
 
 <ApiTable of="vanillaStep" />
 
-## Methods
+## Métodos
 
 <ApiTable of="vanillaTour" />
 
-## Events
+## Eventos
 
 <ApiTable of="vanillaEvents" />
 
-## Look
+## Visual
 
-The card lives in a shadow root, so the CSS of the page does not reach it. Use the variables, or `::part` for the rest. The parts are `card`, `title`, `description`, `examples`, `example`, `arrow`, `footer`, `progress`, `dots`, `dot` and `button`.
+O card vive em um shadow root, então o CSS da página não chega nele. Use as variáveis, ou `::part` para o resto. As partes são `card`, `title`, `description`, `examples`, `example`, `arrow`, `footer`, `progress`, `dots`, `dot` e `button`.
 
 ```css
 :root {
@@ -74,15 +74,15 @@ The card lives in a shadow root, so the CSS of the page does not reach it. Use t
 }
 ```
 
-An arrow on the card, dots that open each step and arrows in the buttons are options.
+Uma seta no card, pontos que abrem cada passo e setas nos botões são opções.
 
 ```js
 const tour = createTour({ arrow: true, progress: 'dots', buttons: 'icons', steps })
 ```
 
-## Language
+## Idioma
 
-The package has the button texts in English and Portuguese. In the copied file, use `farolcn.ptBR`.
+O pacote tem os textos dos botões em inglês e português. No arquivo copiado, use `farolcn.ptBR`.
 
 ```js
 import { createTour, ptBR } from 'farolcn'

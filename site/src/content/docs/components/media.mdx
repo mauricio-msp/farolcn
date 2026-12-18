@@ -1,11 +1,11 @@
 ---
 title: TourMedia
-description: An image, a GIF or a video inside of the card.
+description: Uma imagem, um GIF ou um vídeo dentro do card.
 ---
 
 <Example name="welcome" />
 
-## Anatomy
+## Anatomia
 
 ```tsx
 <TourContent>
@@ -15,13 +15,13 @@ description: An image, a GIF or a video inside of the card.
 </TourContent>
 ```
 
-The extension of the file decides how to show it. If the address has no extension, set `type`.
+A extensão do arquivo decide como mostrar. Se o endereço não tem extensão, defina o `type`.
 
-- **GIF:** has a button to pause, and starts paused for people who prefer less motion.
-- **Video:** plays without sound, in a loop, with controls.
-- **Missing file:** the media disappears and the text of the step stays.
+- **GIF:** tem um botão de pausa, e começa pausado para quem prefere menos movimento.
+- **Vídeo:** toca sem som, em loop, com controles.
+- **Arquivo ausente:** a mídia some e o texto do passo fica.
 
-Give `width` and `height`, so the card does not jump while the file loads.
+Informe `width` e `height`, para o card não pular enquanto o arquivo carrega.
 
 ## Props
 

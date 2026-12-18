@@ -1,0 +1,23 @@
+---
+title: TourOverlay
+description: The dark layer, and the ring around the element.
+---
+
+<Example name="styled" />
+
+## Anatomy
+
+```tsx
+<Tour id="welcome">
+  <TourOverlay className="bg-black/40" ringClassName="border-primary" />
+  <TourStep />
+</Tour>
+```
+
+One overlay serves all the steps of a tour. Leave it out and only the card is shown, and the page stays usable.
+
+## Props
+
+<ApiTable of="overlay" />
+
+The size and the shape of the light come from `padding` and `radius`, on `Tour` or on one `TourStep`.

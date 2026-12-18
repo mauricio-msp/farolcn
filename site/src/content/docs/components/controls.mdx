@@ -1,11 +1,11 @@
 ---
-title: Controls
-description: Progress, dots, skip, back and next.
+title: Controles
+description: Progresso, pontos, pular, voltar e avançar.
 ---
 
 <Example name="basic" />
 
-## Anatomy
+## Anatomia
 
 ```tsx
 <TourFooter>
@@ -16,9 +16,9 @@ description: Progress, dots, skip, back and next.
 </TourFooter>
 ```
 
-You can use the same footer in every step. `TourPrevious` hides on the first step, `TourSkip` hides on the last one, and `TourNext` changes its text there.
+Dá para usar o mesmo rodapé em todos os passos. O `TourPrevious` some no primeiro passo, o `TourSkip` some no último, e o `TourNext` muda o texto ali.
 
-## Dots and arrows
+## Pontos e setas
 
 <Example name="compact" />
 
@@ -31,9 +31,9 @@ You can use the same footer in every step. `TourPrevious` hides on the first ste
 </TourFooter>
 ```
 
-`TourDots` takes the place of `TourProgress`, and each dot opens its step. With `icon`, back and next are arrows, and the last step shows a check. You can mix them: dots with text buttons, or text progress with arrows.
+O `TourDots` entra no lugar do `TourProgress`, e cada ponto abre o passo dele. Com `icon`, voltar e avançar viram setas, e o último passo mostra um check. Dá para misturar: pontos com botões de texto, ou progresso em texto com setas.
 
-## Your own texts
+## Seus próprios textos
 
 ```tsx
 <TourProgress>{(current, total) => `${current}/${total}`}</TourProgress>
@@ -44,8 +44,8 @@ You can use the same footer in every step. `TourPrevious` hides on the first ste
 
 ## Props
 
-The buttons take every prop of `Button`. To hold a step, call `event.preventDefault()` in `onClick`.
+Os botões aceitam todas as props do `Button`. Para segurar um passo, chame `event.preventDefault()` no `onClick`.
 
 <ApiTable of="controls" />
 
-To draw other controls, use [useTour](/docs/components/use-tour).
+Para desenhar outros controles, use o [useTour](/docs/components/use-tour).

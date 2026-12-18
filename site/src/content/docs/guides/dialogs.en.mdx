@@ -1,0 +1,20 @@
+---
+title: Dialogs
+description: Steps inside of dialogs, sheets and menus.
+---
+
+<Example name="dialog" />
+
+## Open and close it
+
+Keep the open state in React. `before` opens the dialog and `after` closes it, in both directions and also when the tour ends in the middle.
+
+```tsx
+<TourStep
+  target="#email"
+  before={() => setIsOpen(true)}
+  after={() => setIsOpen(false)}
+>
+```
+
+The tour moves into the dialog, above it, and the focus goes to the card. Using the card does not close the dialog. This is tested with Radix and Base UI.

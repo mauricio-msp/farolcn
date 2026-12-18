@@ -5,7 +5,7 @@ import sharp from 'sharp'
 
 import { exampleNames, examples, type Example } from '../src/lib/examples.ts'
 
-const base = process.env.BASE_URL ?? 'http://localhost:3000'
+const base = process.env.BASE_URL ?? 'http://localhost:3000/en'
 
 const ASSETS = '../.github/assets'
 

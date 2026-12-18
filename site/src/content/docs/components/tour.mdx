@@ -1,11 +1,11 @@
 ---
 title: Tour
-description: The provider, one tour, and the button that opens it.
+description: O provider, um tour e o botão que abre.
 ---
 
 <Example name="basic" />
 
-## Anatomy
+## Anatomia
 
 ```tsx
 <TourProvider>
@@ -19,9 +19,9 @@ description: The provider, one tour, and the button that opens it.
 </TourProvider>
 ```
 
-- `TourProvider` keeps the state of every tour. Put one in the root layout.
-- `Tour` is one tour. The steps run in the order they appear in it.
-- `TourTrigger` is your `Button`, and opens the tour it names.
+- `TourProvider` guarda o estado de todos os tours. Ponha um no layout raiz.
+- `Tour` é um tour. Os passos seguem a ordem em que aparecem nele.
+- `TourTrigger` é o seu `Button`, e abre o tour que ele nomeia.
 
 ## Props
 
@@ -31,11 +31,11 @@ description: The provider, one tour, and the button that opens it.
 
 ### TourTrigger
 
-It takes every prop of `Button`, and one more.
+Aceita todas as props do `Button`, e mais uma.
 
 <ApiTable of="trigger" />
 
-## Know what happened
+## Saiba o que aconteceu
 
 ```tsx
 <Tour
@@ -45,8 +45,8 @@ It takes every prop of `Button`, and one more.
 >
 ```
 
-The reason is `finish`, `skip`, or `stop` when the tour was closed by your code or left the page.
+O motivo é `finish`, `skip`, ou `stop` quando o tour foi fechado pelo seu código ou saiu da página.
 
-## More than one tour
+## Mais de um tour
 
-Give each one its own id, under the same provider. Opening one closes the other.
+Dê um id para cada um, dentro do mesmo provider. Abrir um fecha o outro.

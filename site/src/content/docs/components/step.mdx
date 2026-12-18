@@ -1,11 +1,11 @@
 ---
 title: TourStep
-description: Which element to point at, and what to do around it.
+description: Para qual elemento apontar, e o que fazer em volta dele.
 ---
 
 <Example name="waiting" />
 
-## Anatomy
+## Anatomia
 
 ```tsx
 <TourStep target="#new-project">
@@ -13,7 +13,7 @@ description: Which element to point at, and what to do around it.
 </TourStep>
 ```
 
-## Targets
+## Alvos
 
 ```tsx
 <TourStep target="#new-project" />
@@ -23,16 +23,16 @@ description: Which element to point at, and what to do around it.
 <TourStep />
 ```
 
-A selector, a ref or a function. Without a target, the card opens in the middle of the screen. Selectors look at the whole page, and the first visible element wins.
+Um seletor, uma ref ou uma função. Sem alvo, o card abre no meio da tela. Os seletores olham a página inteira, e vale o primeiro elemento visível.
 
 <Warning>
-  Prefer `data-tour` attributes to classes. A class changes with the design, and the tour would lose
-  its target without anyone noticing.
+  Prefira atributos `data-tour` a classes. Uma classe muda com o design, e o tour perderia o alvo
+  sem ninguém perceber.
 </Warning>
 
-## When the element is not there yet
+## Quando o elemento ainda não existe
 
-`before` runs first. Then the step waits for the element, for `waitFor` milliseconds. If it never comes, `missing` decides: `skip` goes to the next step, `center` shows the card in the middle, and `stop` ends the tour.
+O `before` roda primeiro. Depois o passo espera pelo elemento, por `waitFor` milissegundos. Se ele não vier, o `missing` decide: `skip` vai para o próximo passo, `center` mostra o card no meio, e `stop` encerra o tour.
 
 ## Props
 

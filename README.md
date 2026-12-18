@@ -9,7 +9,7 @@
 
 **Guided tours for React, made of parts you own. The same engine runs in vanilla JS.**
 
-[Site](https://farolcn.vercel.app) | [Documentation](https://farolcn.vercel.app/docs) | [Components](https://farolcn.vercel.app/docs/components/tour) | [Examples](https://farolcn.vercel.app/examples)
+[Site](https://farolcn.vercel.app) | [Documentation](https://farolcn.vercel.app/en/docs) | [Components](https://farolcn.vercel.app/en/docs/components/tour) | [Examples](https://farolcn.vercel.app/en/examples)
 
 [![CI](https://github.com/mauricio-msp/farolcn/actions/workflows/ci.yml/badge.svg)](https://github.com/mauricio-msp/farolcn/actions/workflows/ci.yml)
 [![MIT license](https://img.shields.io/badge/license-MIT-ea580c.svg)](LICENSE)

@@ -1,11 +1,11 @@
 ---
 title: TourContent
-description: The card, with its title, description and examples.
+description: O card, com título, descrição e exemplos.
 ---
 
 <Example name="snippets" />
 
-## Anatomy
+## Anatomia
 
 ```tsx
 <TourContent>
@@ -22,21 +22,21 @@ description: The card, with its title, description and examples.
 </TourContent>
 ```
 
-`TourTitle` is required: it is the name of the dialog for screen readers. Between the parts you can put anything, such as a form or a checklist.
+O `TourTitle` é obrigatório: ele é o nome do diálogo para leitores de tela. Entre as peças cabe qualquer coisa, como um formulário ou uma lista.
 
-## Arrow
+## Seta
 
 ```tsx
 <TourContent arrow>
 ```
 
-The arrow follows the side of the card and stops before its corners. It hides when the step has no target, or when the card has to cover the element. If you change the colors of the card, give the same ones to `arrowClassName`.
+A seta acompanha o lado do card e para antes dos cantos. Ela some quando o passo não tem alvo, ou quando o card precisa cobrir o elemento. Se você mudar as cores do card, passe as mesmas em `arrowClassName`.
 
 ## Props
 
 <ApiTable of="content" />
 
-`TourContent`, `TourHeader`, `TourTitle`, `TourDescription`, `TourExamples` and `TourFooter` take the props of the element they render, with `className` for your changes.
+`TourContent`, `TourHeader`, `TourTitle`, `TourDescription`, `TourExamples` e `TourFooter` aceitam as props do elemento que renderizam, com `className` para as suas mudanças.
 
 ### TourExample
 

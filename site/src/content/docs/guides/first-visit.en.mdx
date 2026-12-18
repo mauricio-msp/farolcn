@@ -1,0 +1,32 @@
+---
+title: First visit
+description: Open a tour by itself, only once.
+---
+
+```tsx
+<Tour id="welcome" autoStart="once">
+```
+
+After the person finishes or skips, the browser remembers it under the `id` of the tour. Change the id, for example to `welcome-2`, to show a new version to everyone.
+
+## Show it again
+
+A `TourTrigger` always opens the tour. `reset` makes it open by itself again on the next visit.
+
+```tsx
+const { reset, start } = useTour('welcome')
+```
+
+## Remember it in the account
+
+The browser forgets when the person changes computer. If you have an account, save it there.
+
+```tsx
+<Tour
+  id="welcome"
+  autoStart={!user.hasSeenTour}
+  onEnd={(reason) => {
+    if (reason !== 'stop') void saveTourSeen()
+  }}
+>
+```
