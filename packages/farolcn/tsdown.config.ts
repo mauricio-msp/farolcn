@@ -10,11 +10,11 @@ export default defineConfig([
     outExtensions: () => ({ js: '.js', dts: '.d.ts' }),
   },
   {
-    entry: { tourcn: 'src/index.ts' },
+    entry: { farolcn: 'src/index.ts' },
     platform: 'browser',
     target: 'es2022',
     format: 'iife',
-    globalName: 'tourcn',
+    globalName: 'farolcn',
     minify: true,
     clean: false,
     dts: false,

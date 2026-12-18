@@ -18,7 +18,7 @@ description: The same tour without React, in one file.
 <InstallVanilla />
 
 ```js
-import { createTour } from 'tourcn'
+import { createTour } from 'farolcn'
 
 const tour = createTour({
   steps: [
@@ -64,22 +64,22 @@ The card lives in a shadow root, so the CSS of the page does not reach it. Use t
 
 ```css
 :root {
-  --tourcn-primary: #1d4ed8;
-  --tourcn-radius: 6px;
-  --tourcn-width: 320px;
+  --farolcn-primary: #1d4ed8;
+  --farolcn-radius: 6px;
+  --farolcn-width: 320px;
 }
 
-[data-tourcn]::part(title) {
+[data-farolcn]::part(title) {
   font-size: 18px;
 }
 ```
 
 ## Language
 
-The package has the button texts in English and Portuguese. In the copied file, use `tourcn.ptBR`.
+The package has the button texts in English and Portuguese. In the copied file, use `farolcn.ptBR`.
 
 ```js
-import { createTour, ptBR } from 'tourcn'
+import { createTour, ptBR } from 'farolcn'
 
 const tour = createTour({ labels: ptBR, steps })
 ```

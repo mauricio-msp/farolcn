@@ -21,7 +21,7 @@ import type { TourEndReason } from '@/lib/tour'
 
 const SECTIONS = [
   {
-    title: 'Welcome to tourcn',
+    title: 'Welcome to farolcn',
     description: 'This is a tour of the whole page, made with the same components you can install.',
   },
   {

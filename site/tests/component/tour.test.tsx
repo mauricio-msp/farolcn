@@ -69,7 +69,7 @@ beforeEach(() => {
 afterEach(() => {
   root.unmount()
   container.remove()
-  expect(document.querySelector('[data-tourcn]')).toBeNull()
+  expect(document.querySelector('[data-farolcn]')).toBeNull()
 })
 
 function Basic(props: Partial<Parameters<typeof Tour>[0]>) {
@@ -142,7 +142,9 @@ describe('Tour', () => {
     expect(ring.x).toBeCloseTo(save.x - 10)
     expect(ring.width).toBeCloseTo(save.width + 20)
     expect(card()!.getBoundingClientRect().y).toBeGreaterThan(ring.bottom)
-    expect(document.elementFromPoint(save.x + 5, save.y + 5)?.closest('[data-tourcn]')).toBeTruthy()
+    expect(
+      document.elementFromPoint(save.x + 5, save.y + 5)?.closest('[data-farolcn]'),
+    ).toBeTruthy()
   })
 
   it('skips with Escape, unless it cannot be skipped', async () => {
@@ -222,7 +224,7 @@ describe('Tour', () => {
     await start()
     await expect.poll(title).toBe('One')
     render(null)
-    await expect.poll(() => document.querySelector('[data-tourcn]')).toBeNull()
+    await expect.poll(() => document.querySelector('[data-farolcn]')).toBeNull()
   })
 
   it('has no axe violations and keeps Tab in the card', async () => {

@@ -4,7 +4,7 @@ import { bootstrapApplication } from '@angular/platform-browser'
 import { createElement, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import { mount as mountSvelte, unmount as unmountSvelte } from 'svelte'
-import { createTour } from 'tourcn'
+import { createTour } from 'farolcn'
 import { describe, expect, it } from 'vitest'
 import { createApp, defineComponent, h, ref } from 'vue'
 
@@ -113,7 +113,7 @@ describe.each(frameworks)('%s', (_name, mount) => {
     expect(tour.state.step?.title).toBe('Button')
 
     await tour.finish()
-    expect(document.querySelector('[data-tourcn]')).toBeNull()
+    expect(document.querySelector('[data-farolcn]')).toBeNull()
 
     unmount()
     root.remove()

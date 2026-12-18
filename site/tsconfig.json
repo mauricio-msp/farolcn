@@ -20,7 +20,7 @@
       }
     ],
     "paths": {
-      "@/lib/tour": ["../packages/tourcn/src/core.ts"],
+      "@/lib/tour": ["../packages/farolcn/src/core.ts"],
       "@/*": ["./src/*"]
     }
   },

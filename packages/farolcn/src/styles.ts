@@ -12,29 +12,29 @@ export const styles = `
   overflow: visible !important;
   background: none !important;
   pointer-events: none !important;
-  --background: var(--tourcn-background, #ffffff);
-  --foreground: var(--tourcn-foreground, #18181b);
-  --muted: var(--tourcn-muted, #f4f4f5);
-  --muted-foreground: var(--tourcn-muted-foreground, #5b5b64);
-  --border: var(--tourcn-border, #e4e4e7);
-  --primary: var(--tourcn-primary, #18181b);
-  --primary-foreground: var(--tourcn-primary-foreground, #ffffff);
-  --ring: var(--tourcn-ring, #ffffff);
-  --overlay: var(--tourcn-overlay, rgb(0 0 0 / 0.6));
-  --radius: var(--tourcn-radius, 12px);
-  --duration: var(--tourcn-duration, 260ms);
+  --background: var(--farolcn-background, #ffffff);
+  --foreground: var(--farolcn-foreground, #18181b);
+  --muted: var(--farolcn-muted, #f4f4f5);
+  --muted-foreground: var(--farolcn-muted-foreground, #5b5b64);
+  --border: var(--farolcn-border, #e4e4e7);
+  --primary: var(--farolcn-primary, #18181b);
+  --primary-foreground: var(--farolcn-primary-foreground, #ffffff);
+  --ring: var(--farolcn-ring, #ffffff);
+  --overlay: var(--farolcn-overlay, rgb(0 0 0 / 0.6));
+  --radius: var(--farolcn-radius, 12px);
+  --duration: var(--farolcn-duration, 260ms);
 }
 
 :host([data-theme='dark']) {
-  --background: var(--tourcn-background, #1c1c20);
-  --foreground: var(--tourcn-foreground, #fafafa);
-  --muted: var(--tourcn-muted, #2a2a30);
-  --muted-foreground: var(--tourcn-muted-foreground, #b4b4be);
-  --border: var(--tourcn-border, #3a3a42);
-  --primary: var(--tourcn-primary, #fafafa);
-  --primary-foreground: var(--tourcn-primary-foreground, #18181b);
-  --ring: var(--tourcn-ring, #fafafa);
-  --overlay: var(--tourcn-overlay, rgb(0 0 0 / 0.72));
+  --background: var(--farolcn-background, #1c1c20);
+  --foreground: var(--farolcn-foreground, #fafafa);
+  --muted: var(--farolcn-muted, #2a2a30);
+  --muted-foreground: var(--farolcn-muted-foreground, #b4b4be);
+  --border: var(--farolcn-border, #3a3a42);
+  --primary: var(--farolcn-primary, #fafafa);
+  --primary-foreground: var(--farolcn-primary-foreground, #18181b);
+  --ring: var(--farolcn-ring, #fafafa);
+  --overlay: var(--farolcn-overlay, rgb(0 0 0 / 0.72));
 }
 
 *, *::before, *::after {
@@ -74,7 +74,7 @@ export const styles = `
   display: flex;
   flex-direction: column;
   gap: 12px;
-  width: min(var(--tourcn-width, 360px), calc(100vw - 24px));
+  width: min(var(--farolcn-width, 360px), calc(100vw - 24px));
   max-height: calc(100vh - 24px);
   max-height: calc(100dvh - 24px);
   padding: 16px;
@@ -85,7 +85,7 @@ export const styles = `
   border: 1px solid var(--border);
   border-radius: var(--radius);
   box-shadow: 0 12px 32px rgb(0 0 0 / 0.24);
-  font: 400 14px/1.5 var(--tourcn-font, system-ui, sans-serif);
+  font: 400 14px/1.5 var(--farolcn-font, system-ui, sans-serif);
   overflow-wrap: anywhere;
   pointer-events: auto;
   outline: none;

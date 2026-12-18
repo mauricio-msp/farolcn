@@ -1,4 +1,4 @@
-# tourcn
+# farolcn
 
 Guided tour components for React. Like shadcn/ui, the code goes to your project and you change what you want. The same engine also runs in vanilla JS.
 
@@ -28,7 +28,7 @@ Guided tour components for React. Like shadcn/ui, the code goes to your project 
 Without React:
 
 ```js
-import { createTour } from 'tourcn'
+import { createTour } from 'farolcn'
 
 const tour = createTour({
   steps: [
@@ -45,12 +45,12 @@ It is not published yet: neither the registry nor the npm package.
 
 | Path                              | What it has                                               |
 | --------------------------------- | --------------------------------------------------------- |
-| `packages/tourcn/src/core.ts`     | The engine. It is also `lib/tour.ts` in the registry      |
-| `packages/tourcn`                 | The vanilla version and the tests of the engine           |
+| `packages/farolcn/src/core.ts`    | The engine. It is also `lib/tour.ts` in the registry      |
+| `packages/farolcn`                | The vanilla version and the tests of the engine           |
 | `site/src/components/ui/tour.tsx` | The React parts                                           |
 | `site/src/hooks/use-tour.ts`      | The hook                                                  |
 | `site/src/examples`               | The examples, also installable from the registry          |
-| `site/skills/tourcn/SKILL.md`     | The agent skill                                           |
+| `site/skills/farolcn/SKILL.md`    | The agent skill                                           |
 | `site`                            | Documentation in English and Portuguese, and the registry |
 
 ## Develop
@@ -59,7 +59,7 @@ You need Node 24 and pnpm 10.
 
 ```bash
 pnpm install
-pnpm --filter tourcn exec playwright install chromium
+pnpm --filter farolcn exec playwright install chromium
 pnpm dev
 ```
 
@@ -75,8 +75,8 @@ pnpm dev
 ## Before you publish
 
 1. Set `NEXT_PUBLIC_SITE_URL` where the site is built. The registry and the skill use it.
-2. Run `pnpm --filter tourcn publish`.
-3. Ask for `@tourcn` in the shadcn/ui registry index. Until then, people run `shadcn registry add` first.
+2. Run `pnpm --filter farolcn publish`.
+3. Ask for `@farolcn` in the shadcn/ui registry index. Until then, people run `shadcn registry add` first.
 
 ## License
 

@@ -6,7 +6,7 @@ import { readSource } from '@/lib/read-source'
 const FILES = {
   'components/ui/tour.tsx': 'src/components/ui/tour.tsx',
   'hooks/use-tour.ts': 'src/hooks/use-tour.ts',
-  'lib/tour.ts': '../packages/tourcn/src/core.ts',
+  'lib/tour.ts': '../packages/farolcn/src/core.ts',
   'components/home-tour.tsx': 'src/components/home-tour.tsx',
   'SKILL.md': 'public/skill/SKILL.md',
   'index.html': 'public/vanilla/index.html',

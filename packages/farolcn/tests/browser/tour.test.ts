@@ -16,7 +16,7 @@ const make = (options: CreateTourOptions) => {
   return tour
 }
 
-const host = () => document.querySelector<HTMLElement>('[data-tourcn]')
+const host = () => document.querySelector<HTMLElement>('[data-farolcn]')
 
 const find = <Type extends HTMLElement>(selector: string) =>
   host()?.shadowRoot?.querySelector<Type>(selector) ?? null
@@ -302,7 +302,7 @@ describe('controls', () => {
     await first.start()
     await Promise.all([second.start(), first.start(), second.start()])
 
-    expect(document.querySelectorAll('[data-tourcn]')).toHaveLength(1)
+    expect(document.querySelectorAll('[data-farolcn]')).toHaveLength(1)
     expect(first.state.isOpen).toBe(false)
     expect(title()).toBe('Second tour')
   })

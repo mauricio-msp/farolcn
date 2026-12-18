@@ -154,7 +154,7 @@ const HOST_STYLE = {
 
 let active: { stop: () => Promise<void> } | null = null
 
-const seenKey = (id: string) => `tourcn:${id}`
+const seenKey = (id: string) => `farolcn:${id}`
 
 function withStorage<Value>(action: (storage: Storage) => Value, fallback: Value) {
   try {
@@ -385,7 +385,7 @@ export function createTourController<Step extends TourStepOptions>(
 
     if (id) return id
 
-    throw new Error('tourcn: the tour needs an "id" to use startOnce() or reset().')
+    throw new Error('farolcn: the tour needs an "id" to use startOnce() or reset().')
   }
 
   const controller: TourController<Step> = {
@@ -563,7 +563,7 @@ function createHost() {
   const host = document.createElement('div')
 
   host.popover = 'manual'
-  host.dataset.tourcn = ''
+  host.dataset.farolcn = ''
   Object.assign(host.style, HOST_STYLE)
 
   return host

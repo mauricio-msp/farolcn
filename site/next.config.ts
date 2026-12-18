@@ -12,7 +12,7 @@ const nextConfig: NextConfig = {
       './src/hooks/use-tour.ts',
       './public/skill/SKILL.md',
       './public/vanilla/index.html',
-      '../packages/tourcn/src/core.ts',
+      '../packages/farolcn/src/core.ts',
     ],
   },
   turbopack: {

@@ -30,7 +30,7 @@ export default async function HomePage() {
             href="/docs/basics/agent-skill"
             className="inline-flex items-center gap-1 rounded-full border border-farol px-3 py-1 text-xs font-medium underline-offset-4 hover:underline"
           >
-            {t('Agent skill for tourcn')}
+            {t('Agent skill for farolcn')}
             <ChevronRight aria-hidden className="size-3" />
           </Link>
 

@@ -11,7 +11,7 @@ export async function Install() {
 export async function InstallVanilla() {
   const t = await getTranslate()
 
-  return <CommandTabs add="tourcn" label={t('Copy install command')} />
+  return <CommandTabs add="farolcn" label={t('Copy install command')} />
 }
 
 export async function RegistryAdd() {

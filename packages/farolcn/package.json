@@ -1,5 +1,5 @@
 {
-  "name": "tourcn",
+  "name": "farolcn",
   "version": "0.1.0",
   "description": "Guided tours in vanilla JS, with no dependencies. React components are in the registry.",
   "keywords": [
@@ -13,14 +13,14 @@
     "vue",
     "walkthrough"
   ],
-  "homepage": "https://github.com/mauricio-msp/tourcn#readme",
-  "bugs": "https://github.com/mauricio-msp/tourcn/issues",
+  "homepage": "https://github.com/mauricio-msp/farolcn#readme",
+  "bugs": "https://github.com/mauricio-msp/farolcn/issues",
   "license": "MIT",
   "author": "Mauricio Porfirio",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/mauricio-msp/tourcn.git",
-    "directory": "packages/tourcn"
+    "url": "git+https://github.com/mauricio-msp/farolcn.git",
+    "directory": "packages/farolcn"
   },
   "files": [
     "dist"
@@ -29,8 +29,8 @@
   "sideEffects": false,
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
-  "unpkg": "./dist/tourcn.iife.js",
-  "jsdelivr": "./dist/tourcn.iife.js",
+  "unpkg": "./dist/farolcn.iife.js",
+  "jsdelivr": "./dist/farolcn.iife.js",
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",

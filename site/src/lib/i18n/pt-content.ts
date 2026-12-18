@@ -2,7 +2,7 @@ export const ptContent: Record<string, string> = {
   'guided tour components': 'componentes de tour guiado',
   'Guided tour components for React that you copy into your project, with the same engine for vanilla JS.':
     'Componentes de tour guiado para React que você copia para o seu projeto, com o mesmo motor para vanilla JS.',
-  'Agent skill for tourcn': 'Agent skill do tourcn',
+  'Agent skill for farolcn': 'Agent skill do farolcn',
   'Guided tours, made your own': 'Tours guiados, do seu jeito',
   'Tour components for React that live in your project. The same engine runs in vanilla JS.':
     'Componentes de tour para React que vivem no seu projeto. O mesmo motor roda em vanilla JS.',

@@ -10,7 +10,7 @@ export default defineConfig({
   plugins: [tailwindcss()],
   resolve: {
     alias: [
-      { find: '@/lib/tour', replacement: pathOf('../packages/tourcn/src/core.ts') },
+      { find: '@/lib/tour', replacement: pathOf('../packages/farolcn/src/core.ts') },
       { find: '@', replacement: pathOf('./src') },
     ],
   },

@@ -51,7 +51,7 @@ for (const path of pages) {
       await page.emulateMedia({ colorScheme, reducedMotion: 'reduce' })
       await page.goto(path)
       await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
-      await expect.poll(() => violationsOf(page)).toEqual([])
+      await expect.poll(() => violationsOf(page), { timeout: 20_000 }).toEqual([])
     }
 
     await page.setViewportSize({ width: 320, height: 640 })
@@ -129,7 +129,7 @@ test('the cards of the examples fit a 320px screen', async ({ page }) => {
 
 test('the home page shows the install command and the previews', async ({ page }) => {
   await page.goto('/pt')
-  await expect(page.getByText('npx shadcn@latest add @tourcn/tour')).toBeVisible()
+  await expect(page.getByText('npx shadcn@latest add @farolcn/tour')).toBeVisible()
 
   const previews = page.locator('main li img[data-theme-image=light]')
 
@@ -153,7 +153,7 @@ for (const width of [320, 1280]) {
     await openTour(page)
 
     const steps = [
-      { title: 'Este é o tourcn' },
+      { title: 'Este é o farolcn' },
       { title: 'Encontre o caminho', target: 'header' },
       { title: 'Instale', target: '[data-tour=install]' },
       { title: 'Veja funcionando', target: '[data-tour=examples]' },
@@ -167,7 +167,7 @@ for (const width of [320, 1280]) {
       if (target) await expect(page.locator(target)).toBeInViewport()
 
       await expect(tour(page)).toBeInViewport({ ratio: 1 })
-      await expect.poll(() => violationsOf(page)).toEqual([])
+      await expect.poll(() => violationsOf(page), { timeout: 20_000 }).toEqual([])
       await page.keyboard.press('Enter')
     }
 

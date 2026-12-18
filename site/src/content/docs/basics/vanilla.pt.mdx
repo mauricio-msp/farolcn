@@ -18,7 +18,7 @@ O `createTour` usa o mesmo motor dos componentes React e desenha o card sozinho.
 <InstallVanilla />
 
 ```js
-import { createTour } from 'tourcn'
+import { createTour } from 'farolcn'
 
 const tour = createTour({
   steps: [
@@ -64,22 +64,22 @@ O card vive em um shadow root, então o CSS da página não chega nele. Use as v
 
 ```css
 :root {
-  --tourcn-primary: #1d4ed8;
-  --tourcn-radius: 6px;
-  --tourcn-width: 320px;
+  --farolcn-primary: #1d4ed8;
+  --farolcn-radius: 6px;
+  --farolcn-width: 320px;
 }
 
-[data-tourcn]::part(title) {
+[data-farolcn]::part(title) {
   font-size: 18px;
 }
 ```
 
 ## Idioma
 
-O pacote tem os textos dos botões em inglês e português. No arquivo copiado, use `tourcn.ptBR`.
+O pacote tem os textos dos botões em inglês e português. No arquivo copiado, use `farolcn.ptBR`.
 
 ```js
-import { createTour, ptBR } from 'tourcn'
+import { createTour, ptBR } from 'farolcn'
 
 const tour = createTour({ labels: ptBR, steps })
 ```

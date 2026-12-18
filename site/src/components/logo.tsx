@@ -30,7 +30,7 @@ export function Logo({ className }: { className?: string }) {
       <LogoMark />
 
       <span className="font-logo text-xl leading-none font-bold tracking-tighter">
-        tour<span className="font-normal">cn</span>
+        farol<span className="font-normal">cn</span>
       </span>
     </span>
   )

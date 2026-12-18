@@ -35,7 +35,7 @@ export const ptUi: Record<string, string> = {
   '{title} preview': 'Prévia de {title}',
 
   'Take the tour': 'Fazer o tour',
-  'Welcome to tourcn': 'Este é o tourcn',
+  'Welcome to farolcn': 'Este é o farolcn',
   'This is a tour of the whole page, made with the same components you can install.':
     'Este é um tour da página inteira, feito com os mesmos componentes que você pode instalar.',
   'Find your way': 'Encontre o caminho',

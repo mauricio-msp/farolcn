@@ -1,15 +1,15 @@
 ---
-name: tourcn
-description: Use when adding or changing a guided tour, product tour, onboarding or feature walkthrough in a project that has components/ui/tour.tsx, or in vanilla JS with createTour from tourcn.
+name: farolcn
+description: Use when adding or changing a guided tour, product tour, onboarding or feature walkthrough in a project that has components/ui/tour.tsx, or in vanilla JS with createTour from farolcn.
 ---
 
-# tourcn
+# farolcn
 
 Guided tours made of parts, like shadcn/ui. The parts are in `components/ui/tour.tsx`, the hook in `hooks/use-tour.ts` and the engine in `lib/tour.ts`. If they are missing, install them:
 
 ```bash
-npx shadcn@latest registry add "@tourcn=__SITE_URL__/r/{name}.json"
-npx shadcn@latest add @tourcn/tour
+npx shadcn@latest registry add "@farolcn=__SITE_URL__/r/{name}.json"
+npx shadcn@latest add @farolcn/tour
 ```
 
 ## Tree
@@ -88,7 +88,7 @@ TourProvider
 ## Without React
 
 ```js
-import { createTour } from 'tourcn'
+import { createTour } from 'farolcn'
 
 const tour = createTour({
   steps: [{ target: '#save', title: 'Save here', description: 'Or press Ctrl S.' }],

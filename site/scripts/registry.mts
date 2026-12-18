@@ -30,7 +30,7 @@ rmSync(OUTPUT, { recursive: true, force: true })
 const parts = [
   { source: 'src/components/ui/tour.tsx', path: 'ui/tour.tsx', type: 'registry:ui' },
   { source: 'src/hooks/use-tour.ts', path: 'hooks/use-tour.ts', type: 'registry:hook' },
-  { source: '../packages/tourcn/src/core.ts', path: 'lib/tour.ts', type: 'registry:lib' },
+  { source: '../packages/farolcn/src/core.ts', path: 'lib/tour.ts', type: 'registry:lib' },
 ]
 
 for (const { source, path } of parts) stage(path, readFileSync(source, 'utf8'))
@@ -90,7 +90,7 @@ mkdirSync('public/skill', { recursive: true })
 
 writeFileSync(
   'public/skill/SKILL.md',
-  readFileSync('skills/tourcn/SKILL.md', 'utf8').replaceAll('__SITE_URL__', site.url),
+  readFileSync('skills/farolcn/SKILL.md', 'utf8').replaceAll('__SITE_URL__', site.url),
 )
 
-cpSync('../packages/tourcn/dist/tourcn.iife.js', 'public/vanilla/tour.js')
+cpSync('../packages/farolcn/dist/farolcn.iife.js', 'public/vanilla/tour.js')

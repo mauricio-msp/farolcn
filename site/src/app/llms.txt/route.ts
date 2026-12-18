@@ -17,7 +17,7 @@ export function GET() {
   const text = [
     `# ${site.name}`,
     `> ${site.description}`,
-    `React: \`npx shadcn@latest add ${site.url}/r/tour.json\`. Vanilla: \`npm install tourcn\`. Rules for coding agents: ${site.url}/skill/SKILL.md`,
+    `React: \`npx shadcn@latest add ${site.url}/r/tour.json\`. Vanilla: \`npm install farolcn\`. Rules for coding agents: ${site.url}/skill/SKILL.md`,
     ...groups,
   ].join('\n\n')
 
