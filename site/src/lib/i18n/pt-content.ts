@@ -1,4 +1,10 @@
 export const ptContent: Record<string, string> = {
+  'The light did not reach this page': 'A luz não chegou a esta página',
+  'Page not found': 'Página não encontrada',
+  'The page does not exist or has moved to another address.':
+    'A página não existe ou mudou de endereço.',
+  'Back to the home page': 'Voltar ao início',
+  'Read the documentation': 'Ler a documentação',
   'guided tour components': 'componentes de tour guiado',
   'Guided tour components for React that you copy into your project, with the same engine for vanilla JS.':
     'Componentes de tour guiado para React que você copia para o seu projeto, com o mesmo motor para vanilla JS.',

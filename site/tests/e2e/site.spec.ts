@@ -271,3 +271,56 @@ test('every internal link has a page and an anchor', async ({ page, request }) =
 
   expect(broken).toEqual([])
 })
+
+test('a missing page says so in the language of the address, in the middle of the screen', async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+
+  for (const { path, status, title, home } of [
+    {
+      path: '/nada',
+      status: 404,
+      title: 'A luz não chegou a esta página',
+      home: 'Voltar ao início',
+    },
+    { path: '/docs/nada', title: 'A luz não chegou a esta página', home: 'Voltar ao início' },
+    {
+      path: '/en/nothing/here',
+      status: 404,
+      title: 'The light did not reach this page',
+      home: 'Back to the home page',
+    },
+  ]) {
+    for (const width of [320, 1280]) {
+      await page.setViewportSize({ width, height: 800 })
+
+      const response = await page.goto(path)
+      if (status) expect(response!.status()).toBe(status)
+
+      await expect(page.getByRole('heading', { level: 1, name: title })).toBeVisible()
+      await expect(page).toHaveTitle(/^(Página não encontrada|Page not found)/)
+      await expect(page.locator('meta[name=robots][content=noindex]').first()).toBeAttached()
+
+      const { left, right, overflow } = await page.evaluate(() => {
+        const box = document.querySelector('main h1')!.getBoundingClientRect()
+        const { clientWidth, scrollWidth } = document.documentElement
+
+        return {
+          left: box.left,
+          right: clientWidth - box.right,
+          overflow: scrollWidth - clientWidth,
+        }
+      })
+
+      expect(Math.abs(left - right)).toBeLessThanOrEqual(1)
+      expect(overflow).toBe(0)
+
+      const { violations } = await new AxeBuilder({ page }).analyze()
+      expect(violations.map(({ id, nodes }) => [id, nodes[0]!.html])).toEqual([])
+    }
+
+    await page.getByRole('link', { name: home }).click()
+    await expect(page).toHaveURL(path.startsWith('/en') ? '/en' : '/')
+  }
+})
