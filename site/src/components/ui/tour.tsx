@@ -514,7 +514,7 @@ function TourExample({
       data-slot="tour-example"
       data-code={code}
       className={cn(
-        'rounded-md bg-muted px-2.5 py-1.5 break-words data-[code=true]:font-mono data-[code=true]:text-[0.8125rem]',
+        'rounded-md bg-muted px-2.5 py-1.5 wrap-break-word data-[code=true]:font-mono data-[code=true]:text-[0.8125rem]',
         className,
       )}
       {...props}
