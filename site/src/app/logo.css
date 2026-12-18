@@ -1,0 +1,166 @@
+.farol {
+  --ink: #141014;
+  --from: #f59e0b;
+  --mid: #ea580c;
+  --to: #e11d48;
+  --beam: #f59e0b;
+  --glass: #fbbf24;
+  overflow: visible;
+}
+.dark .farol {
+  --ink: #f4f4f2;
+  --from: #fbbf24;
+  --mid: #f97316;
+  --to: #f43f5e;
+  --beam: #fbbf24;
+  --glass: #fef3c7;
+}
+.farol * {
+  transform-box: view-box;
+}
+.farol .ray {
+  transform-origin: 32px 17.5px;
+  transform: rotate(7.9deg);
+}
+.farol .lit {
+  opacity: 0;
+}
+.farol .lamp {
+  transform-origin: 32px 17.5px;
+}
+.farol .found {
+  transform-origin: 183px 38.5px;
+}
+.farol[data-playing] * {
+  animation-duration: 4.8s;
+  animation-timing-function: ease-in-out;
+}
+.farol[data-playing] .ray {
+  animation-name: farol-ray;
+}
+.farol[data-playing] .lit {
+  animation-name: farol-lit;
+}
+.farol[data-playing] .found {
+  animation-name: farol-found;
+}
+.farol[data-playing] .cn {
+  animation-name: farol-cn;
+}
+.farol[data-playing] .lamp {
+  animation-name: farol-lamp;
+}
+@keyframes farol-ray {
+  0%,
+  5% {
+    transform: rotate(7.9deg);
+  }
+  18% {
+    transform: rotate(-165deg) scaleX(0.2);
+  }
+  25% {
+    transform: rotate(-150deg) scaleX(0.2);
+  }
+  30% {
+    transform: rotate(-168deg) scaleX(0.2);
+  }
+  44% {
+    transform: rotate(38deg) scaleX(0.42);
+  }
+  54% {
+    transform: rotate(13deg) scaleX(0.85);
+  }
+  61% {
+    transform: rotate(24deg) scaleX(0.6);
+  }
+  71% {
+    transform: rotate(4deg);
+  }
+  77% {
+    transform: rotate(11deg);
+  }
+  83%,
+  100% {
+    transform: rotate(7.9deg);
+  }
+}
+@keyframes farol-lit {
+  0%,
+  32% {
+    opacity: 0;
+  }
+  40%,
+  78% {
+    opacity: 1;
+  }
+  88%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes farol-found {
+  0%,
+  4% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  9% {
+    opacity: 0;
+    transform: scale(1.25);
+  }
+  81% {
+    opacity: 0;
+    transform: scale(1.5);
+  }
+  87% {
+    opacity: 1;
+    transform: scale(0.92);
+  }
+  92%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+@keyframes farol-cn {
+  0%,
+  4% {
+    opacity: 1;
+  }
+  9%,
+  81% {
+    opacity: 0;
+  }
+  87%,
+  100% {
+    opacity: 1;
+  }
+}
+@keyframes farol-lamp {
+  0%,
+  6% {
+    transform: scale(1);
+  }
+  9% {
+    transform: scale(0.7);
+  }
+  12% {
+    transform: scale(1.15);
+  }
+  16%,
+  80% {
+    transform: scale(1);
+  }
+  86% {
+    transform: scale(1.5);
+  }
+  93%,
+  100% {
+    transform: scale(1);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .farol[data-playing] * {
+    animation: none;
+  }
+}

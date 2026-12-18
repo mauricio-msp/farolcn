@@ -22,7 +22,6 @@ export const styles = `
   --ring: var(--farolcn-ring, #ffffff);
   --overlay: var(--farolcn-overlay, rgb(0 0 0 / 0.6));
   --radius: var(--farolcn-radius, 12px);
-  --duration: var(--farolcn-duration, 260ms);
 }
 
 :host([data-theme='dark']) {
@@ -63,7 +62,7 @@ export const styles = `
   pointer-events: none;
 }
 
-.blocker[hidden], .ring[hidden] {
+.blocker[hidden], .ring[hidden], .arrow[hidden] {
   display: none;
 }
 
@@ -90,6 +89,23 @@ export const styles = `
   pointer-events: auto;
   outline: none;
 }
+
+.arrow {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 10px;
+  height: 10px;
+  background: var(--background);
+  border: 0 solid var(--border);
+  rotate: 45deg;
+  pointer-events: none;
+}
+
+.arrow[data-side='bottom'] { border-width: 1px 0 0 1px; }
+.arrow[data-side='top'] { border-width: 0 1px 1px 0; }
+.arrow[data-side='left'] { border-width: 1px 1px 0 0; }
+.arrow[data-side='right'] { border-width: 0 0 1px 1px; }
 
 .title, .description, .examples {
   margin: 0;
@@ -187,6 +203,74 @@ button:hover {
   background: var(--muted);
 }
 
+.icon {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  padding: 0;
+}
+
+.icon::before {
+  width: 8px;
+  height: 8px;
+  border: solid currentColor;
+  border-width: 2px 2px 0 0;
+  content: '';
+}
+
+.forward::before {
+  rotate: 45deg;
+  translate: -2px 0;
+}
+
+.back::before {
+  rotate: -135deg;
+  translate: 2px 0;
+}
+
+.check::before {
+  width: 12px;
+  height: 6px;
+  border-width: 0 0 2px 2px;
+  rotate: -45deg;
+  translate: 0 -2px;
+}
+
+:host(:dir(rtl)) .forward, :host(:dir(rtl)) .back {
+  scale: -1 1;
+}
+
+.dots {
+  display: flex;
+}
+
+.dot, .dot:hover {
+  display: grid;
+  place-items: center;
+  width: 16px;
+  min-height: 24px;
+  padding: 0;
+  background: none;
+}
+
+.dot::before {
+  width: 6px;
+  height: 6px;
+  background: var(--muted-foreground);
+  border-radius: 50%;
+  opacity: 0.5;
+  content: '';
+}
+
+.dot:hover::before {
+  opacity: 1;
+}
+
+.dot[aria-current]::before {
+  background: var(--primary);
+  opacity: 1;
+}
+
 .skip {
   color: var(--muted-foreground);
 }
@@ -234,17 +318,8 @@ button:hover {
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  :host([data-moving]) .overlay {
-    transition: clip-path var(--duration) ease-out;
-  }
-
-  :host([data-moving]) .ring {
-    transition: translate var(--duration) ease-out, width var(--duration) ease-out,
-      height var(--duration) ease-out;
-  }
-
-  .card {
-    animation: appear var(--duration) ease-out;
+  :host([data-opening]) :is(.overlay, .card, .arrow) {
+    animation: appear 150ms ease-out;
   }
 }
 

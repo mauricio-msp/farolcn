@@ -1,6 +1,7 @@
 @import 'tailwindcss';
 @import 'tw-animate-css';
 @import 'shadcn/tailwind.css';
+@import './logo.css';
 
 @custom-variant dark (&:is(.dark *));
 
@@ -10,7 +11,6 @@
   --font-sans: var(--font-sans);
   --font-mono: var(--font-mono);
   --font-heading: var(--font-sans);
-  --font-logo: var(--font-logo);
   --color-code: var(--code);
   --color-chart-5: var(--chart-5);
   --color-chart-4: var(--chart-4);
@@ -207,6 +207,43 @@
 
 @utility bg-action {
   background-image: linear-gradient(135deg, #c2410c, #be123c);
+}
+
+@utility text-shine {
+  color: transparent;
+  background:
+    linear-gradient(90deg, transparent, #fbbf24 30%, #f97316 55%, #e11d48 75%, transparent)
+      calc(-100% - 140px) 0 / 140px 100% no-repeat,
+    var(--muted-foreground);
+  background-clip: text;
+
+  @media (prefers-reduced-motion: no-preference) {
+    animation: shine 3s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+  }
+}
+
+@keyframes shine {
+  from {
+    background-position:
+      calc(-100% - 140px) 0,
+      0 0;
+  }
+
+  to {
+    background-position:
+      calc(100% + 140px) 0,
+      0 0;
+  }
+}
+
+@utility animate-beam {
+  animation: beam 6s linear infinite;
+}
+
+@keyframes beam {
+  to {
+    stroke-dashoffset: -100;
+  }
 }
 
 @utility border-farol {

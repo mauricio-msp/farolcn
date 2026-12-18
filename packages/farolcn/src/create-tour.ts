@@ -39,6 +39,11 @@ export function createTour(options: CreateTourOptions): Tour {
     next.parts.ring = createElement('div', { class: 'ring', part: 'ring', hidden: true })
     root.append(next.parts.overlay, next.parts.blocker, next.parts.ring)
 
+    if (options.arrow) {
+      next.parts.arrow = createElement('span', { class: 'arrow', part: 'arrow', hidden: true })
+      root.append(next.parts.arrow)
+    }
+
     return next
   }
 
@@ -68,11 +73,13 @@ export function createTour(options: CreateTourOptions): Tour {
       total,
       labels,
       skippable: options.skippable ?? true,
+      progress: options.progress,
+      buttons: options.buttons,
       actions: controller,
     })
 
     stage.parts.card = card
-    stage.host.shadowRoot?.append(card)
+    stage.host.shadowRoot?.insertBefore(card, stage.parts.arrow)
 
     if (step.content) {
       const container = createElement('div', { slot: 'content' })

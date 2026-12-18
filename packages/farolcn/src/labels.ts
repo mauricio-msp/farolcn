@@ -9,6 +9,7 @@ export const en: TourLabels = {
   play: 'Play animation',
   pause: 'Pause animation',
   progress: (current, total) => `${current} of ${total}`,
+  step: (step) => `Go to step ${step}`,
 }
 
 export const ptBR: TourLabels = {
@@ -20,4 +21,5 @@ export const ptBR: TourLabels = {
   play: 'Reproduzir animação',
   pause: 'Pausar animação',
   progress: (current, total) => `${current} de ${total}`,
+  step: (step) => `Ir para o passo ${step}`,
 }

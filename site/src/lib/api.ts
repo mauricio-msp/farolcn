@@ -125,6 +125,19 @@ export const api = {
       description: 'Classes of the ring around the element.',
     },
   ],
+  content: [
+    {
+      name: 'arrow',
+      type: 'boolean',
+      initial: 'false',
+      description: 'Shows an arrow that points at the element.',
+    },
+    {
+      name: 'arrowClassName',
+      type: 'string',
+      description: 'Classes of the arrow. Use it when you change the colors of the card.',
+    },
+  ],
   example: [
     {
       name: 'label',
@@ -177,6 +190,18 @@ export const api = {
       type: '(current, total) => ReactNode',
       initial: '1 of 3',
       description: 'The text of the progress.',
+    },
+    {
+      name: 'TourDots label',
+      type: '(step) => string',
+      initial: 'Go to step 1',
+      description: 'The name of each dot, for screen readers.',
+    },
+    {
+      name: 'TourPrevious icon, TourNext icon',
+      type: 'boolean',
+      initial: 'false',
+      description: 'Shows an arrow in place of the text. The text stays for screen readers.',
     },
     {
       name: 'TourSkip children',
@@ -298,6 +323,24 @@ export const api = {
       type: "'auto' | 'light' | 'dark'",
       initial: "'auto'",
       description: 'With auto, it follows the dark class, data-theme or color-scheme of the page.',
+    },
+    {
+      name: 'arrow',
+      type: 'boolean',
+      initial: 'false',
+      description: 'Shows an arrow that points at the element.',
+    },
+    {
+      name: 'progress',
+      type: "'text' | 'dots'",
+      initial: "'text'",
+      description: 'With dots, each step is a button.',
+    },
+    {
+      name: 'buttons',
+      type: "'text' | 'icons'",
+      initial: "'text'",
+      description: 'Shows an arrow in place of the text. The text stays for screen readers.',
     },
     {
       name: 'className',

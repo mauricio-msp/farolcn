@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 
 import { createTour, en, ptBR } from '@/index'
-import { mediaType, placeCard } from '@/core'
+import { mediaType, placeArrow, placeCard } from '@/core'
 
 const viewport = { width: 1000, height: 800 }
 const card = { width: 300, height: 200 }
@@ -31,6 +31,25 @@ describe('placeCard', () => {
 
   it('centers the card when the step has no target', () => {
     expect(placeCard(null, card, viewport, 'auto')).toEqual({ side: 'center', x: 350, y: 300 })
+  })
+})
+
+describe('placeArrow', () => {
+  const pointOf = (hole: Parameters<typeof placeArrow>[0], side: 'auto' | 'right' = 'auto') =>
+    placeArrow(hole, card, placeCard(hole, card, viewport, side))
+
+  it('points at the middle of the target from the edge of the card', () => {
+    expect(pointOf({ x: 400, y: 100, width: 100, height: 40 })).toEqual({ x: 150, y: 0 })
+    expect(pointOf({ x: 400, y: 300, width: 100, height: 40 }, 'right')).toEqual({ x: 0, y: 100 })
+  })
+
+  it('stops before the corner of the card', () => {
+    expect(pointOf({ x: 0, y: 100, width: 10, height: 10 })).toEqual({ x: 20, y: 0 })
+  })
+
+  it('hides without a target, and when the card covers it', () => {
+    expect(pointOf(null)).toBeNull()
+    expect(pointOf({ x: 0, y: 0, width: 1000, height: 800 })).toBeNull()
   })
 })
 

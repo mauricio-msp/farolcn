@@ -1,6 +1,6 @@
 'use client'
 
-import { Pause, Play } from 'lucide-react'
+import { Check, ChevronLeft, ChevronRight, Pause, Play } from 'lucide-react'
 import {
   createContext,
   useContext,
@@ -245,7 +245,7 @@ function TourOverlay({
         ref={(node) => stage.setPart('overlay', node)}
         data-slot="tour-overlay"
         className={cn(
-          'pointer-events-auto fixed inset-0 bg-black/60 motion-safe:in-data-moving:transition-[clip-path] motion-safe:in-data-moving:duration-250',
+          'pointer-events-auto fixed inset-0 bg-black/60 motion-safe:animate-in motion-safe:fade-in-0',
           className,
         )}
         {...props}
@@ -261,7 +261,7 @@ function TourOverlay({
         ref={(node) => stage.setPart('ring', node)}
         data-slot="tour-ring"
         className={cn(
-          'pointer-events-none fixed top-0 left-0 border-2 border-white motion-safe:in-data-moving:transition-[translate,width,height] motion-safe:in-data-moving:duration-250',
+          'pointer-events-none fixed top-0 left-0 border-2 border-white',
           ringClassName,
         )}
       />
@@ -332,27 +332,46 @@ function TourStep({
   )
 }
 
-function TourContent({ className, ...props }: ComponentPropsWithoutRef<'div'>) {
+function TourContent({
+  arrow = false,
+  arrowClassName,
+  className,
+  ...props
+}: ComponentPropsWithoutRef<'div'> & { arrow?: boolean; arrowClassName?: string }) {
   const stage = useContext(StageContext)
   const { isMoving } = useTour()
   const { titleId, descriptionId, hasDescription, interactive } = useStep()
 
   return (
-    <div
-      ref={(node) => stage?.setPart('card', node)}
-      role="dialog"
-      tabIndex={-1}
-      aria-modal={interactive ? undefined : true}
-      aria-labelledby={titleId}
-      aria-describedby={hasDescription ? descriptionId : undefined}
-      aria-busy={isMoving}
-      data-slot="tour-content"
-      className={cn(
-        'pointer-events-auto fixed top-0 left-0 z-10 flex max-h-[calc(100dvh-1.5rem)] w-[min(22rem,calc(100vw-1.5rem))] flex-col gap-3 overflow-auto overscroll-contain rounded-xl border bg-popover p-4 text-sm text-popover-foreground shadow-lg outline-none motion-safe:animate-in motion-safe:fade-in-0',
-        className,
+    <>
+      <div
+        ref={(node) => stage?.setPart('card', node)}
+        role="dialog"
+        tabIndex={-1}
+        aria-modal={interactive ? undefined : true}
+        aria-labelledby={titleId}
+        aria-describedby={hasDescription ? descriptionId : undefined}
+        aria-busy={isMoving}
+        data-slot="tour-content"
+        className={cn(
+          'pointer-events-auto fixed top-0 left-0 z-10 flex max-h-[calc(100dvh-1.5rem)] w-[min(22rem,calc(100vw-1.5rem))] flex-col gap-3 overflow-auto overscroll-contain rounded-xl border bg-popover p-4 text-sm text-popover-foreground shadow-lg outline-none fade-in-0 zoom-in-95 motion-safe:in-data-opening:animate-in',
+          className,
+        )}
+        {...props}
+      />
+
+      {arrow && (
+        <span
+          ref={(node) => stage?.setPart('arrow', node)}
+          aria-hidden
+          data-slot="tour-arrow"
+          className={cn(
+            'pointer-events-none fixed top-0 left-0 z-10 size-2.5 rotate-45 border-border bg-popover fade-in-0 data-[side=bottom]:border-t data-[side=bottom]:border-l data-[side=left]:border-t data-[side=left]:border-r data-[side=right]:border-b data-[side=right]:border-l data-[side=top]:border-r data-[side=top]:border-b motion-safe:in-data-opening:animate-in',
+            arrowClassName,
+          )}
+        />
       )}
-      {...props}
-    />
+    </>
   )
 }
 
@@ -556,7 +575,36 @@ function TourProgress({
   )
 }
 
+function TourDots({
+  label = (step) => `Go to step ${step}`,
+  className,
+  ...props
+}: Omit<ComponentProps<'div'>, 'children'> & { label?: (step: number) => string }) {
+  const { index, total, goTo } = useTour()
+
+  return (
+    <div data-slot="tour-dots" className={cn('mr-auto flex', className)} {...props}>
+      {Array.from({ length: total }, (_, position) => (
+        <button
+          key={position}
+          type="button"
+          aria-label={label(position + 1)}
+          aria-current={position === index ? 'step' : undefined}
+          onClick={() => {
+            if (position !== index) void goTo(position)
+          }}
+          className="group grid h-6 w-4 cursor-pointer place-items-center rounded-full"
+        >
+          <span className="size-1.5 rounded-full bg-muted-foreground/50 transition-colors group-hover:bg-muted-foreground group-aria-[current=step]:bg-primary" />
+        </button>
+      ))}
+    </div>
+  )
+}
+
 type ControlProps = ComponentProps<typeof Button>
+
+type MoveProps = ControlProps & { icon?: boolean }
 
 function TourSkip({ children = 'Skip', onClick, ...props }: ControlProps) {
   const { isLast, skip } = useTour()
@@ -581,7 +629,7 @@ function TourSkip({ children = 'Skip', onClick, ...props }: ControlProps) {
   )
 }
 
-function TourPrevious({ children = 'Back', onClick, ...props }: ControlProps) {
+function TourPrevious({ icon = false, children = 'Back', onClick, ...props }: MoveProps) {
   const { isFirst, previous } = useTour()
 
   if (isFirst) return null
@@ -589,7 +637,7 @@ function TourPrevious({ children = 'Back', onClick, ...props }: ControlProps) {
   return (
     <Button
       variant="outline"
-      size="sm"
+      size={icon ? 'icon-sm' : 'sm'}
       data-slot="tour-previous"
       onClick={(event) => {
         onClick?.(event)
@@ -598,22 +646,27 @@ function TourPrevious({ children = 'Back', onClick, ...props }: ControlProps) {
       }}
       {...props}
     >
-      {children}
+      {icon && <ChevronLeft aria-hidden className="rtl:rotate-180" />}
+
+      {icon ? <span className="sr-only">{children}</span> : children}
     </Button>
   )
 }
 
 function TourNext({
+  icon = false,
   children = 'Next',
   finish = 'Finish',
   onClick,
   ...props
-}: ControlProps & { finish?: ReactNode }) {
+}: MoveProps & { finish?: ReactNode }) {
   const { isLast, next } = useTour()
+  const label = isLast ? finish : children
+  const Icon = isLast ? Check : ChevronRight
 
   return (
     <Button
-      size="sm"
+      size={icon ? 'icon-sm' : 'sm'}
       data-slot="tour-next"
       data-tour-next
       onClick={(event) => {
@@ -623,7 +676,9 @@ function TourNext({
       }}
       {...props}
     >
-      {isLast ? finish : children}
+      {icon && <Icon aria-hidden data-last={isLast} className="rtl:data-[last=false]:rotate-180" />}
+
+      {icon ? <span className="sr-only">{label}</span> : label}
     </Button>
   )
 }
@@ -632,6 +687,7 @@ export {
   Tour,
   TourContent,
   TourDescription,
+  TourDots,
   TourExample,
   TourExamples,
   TourFooter,

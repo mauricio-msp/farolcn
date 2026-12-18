@@ -1,7 +1,7 @@
 import { readdirSync } from 'node:fs'
 
 import { AxeBuilder } from '@axe-core/playwright'
-import { expect, test, type Page } from '@playwright/test'
+import { expect, test, type Locator, type Page } from '@playwright/test'
 
 const docs = readdirSync('src/content/docs', { recursive: true, encoding: 'utf8' })
   .filter((file) => file.endsWith('.mdx'))
@@ -18,6 +18,7 @@ const examples = [
   { name: 'basic', titles: ['Create a project', 'Find it later', 'All in one list'] },
   { name: 'welcome', titles: ['Welcome', 'Follow the week'] },
   { name: 'snippets', titles: ['Filter like a pro'], finish: 'Got it' },
+  { name: 'compact', titles: ['Edit', 'Send', 'Archive'] },
   { name: 'dialog', titles: ['Work together', 'Type an email'] },
   { name: 'from-data', titles: ['Draw', 'Write', 'Share'] },
   { name: 'styled', titles: ['One click to publish'], finish: 'Nice' },
@@ -27,17 +28,17 @@ const examples = [
 
 const tour = (page: Page) => page.locator('[data-slot=tour-content]')
 
-async function openTour(page: Page) {
-  const trigger = page.locator('[data-slot=tour-trigger]')
-
+async function clickWhenReady(button: Locator) {
   await expect
     .poll(() =>
-      trigger.evaluate((node) => Object.keys(node).some((key) => key.startsWith('__reactProps'))),
+      button.evaluate((node) => Object.keys(node).some((key) => key.startsWith('__reactProps'))),
     )
     .toBe(true)
 
-  await trigger.click()
+  await button.click()
 }
+
+const openTour = (page: Page) => clickWhenReady(page.locator('[data-slot=tour-trigger]'))
 
 const violationsOf = async (page: Page) => {
   const { violations } = await new AxeBuilder({ page }).exclude('iframe').analyze()
@@ -129,7 +130,9 @@ test('the cards of the examples fit a 320px screen', async ({ page }) => {
 
 test('the home page shows the install command and the previews', async ({ page }) => {
   await page.goto('/pt')
-  await expect(page.getByText('npx shadcn@latest add @farolcn/tour')).toBeVisible()
+  await expect(page.getByText(/npx shadcn@latest add http.+\/r\/tour\.json/)).toBeVisible()
+  await expect(page.getByRole('link', { name: 'GitHub' }).first()).toBeVisible()
+  await expect(page.getByText('MIT © 2026 farolcn')).toBeVisible()
 
   const previews = page.locator('main li img[data-theme-image=light]')
 
@@ -144,6 +147,23 @@ test('the home page shows the install command and the previews', async ({ page }
 
   await page.getByRole('link', { name: 'Começar' }).click()
   await expect(page).toHaveURL(/\/pt\/docs\/basics\/installation/)
+})
+
+test('the logo follows the theme, and the system when nothing was chosen', async ({ page }) => {
+  const ink = () =>
+    page
+      .locator('header .farol')
+      .first()
+      .evaluate((node) => getComputedStyle(node).getPropertyValue('--ink').trim().toLowerCase())
+
+  await page.emulateMedia({ colorScheme: 'dark' })
+  await page.goto('/')
+  await expect.poll(ink).toBe('#f4f4f2')
+  await page.emulateMedia({ colorScheme: 'light' })
+  await page.reload()
+  await expect.poll(ink).toBe('#141014')
+  await clickWhenReady(page.getByRole('button', { name: 'Switch between light and dark' }))
+  await expect.poll(ink).toBe('#f4f4f2')
 })
 
 for (const width of [320, 1280]) {

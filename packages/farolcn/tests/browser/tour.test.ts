@@ -206,10 +206,44 @@ describe('targets', () => {
 
     await tour.start()
 
-    const rect = document.querySelector('#deep')!.getBoundingClientRect()
+    const deep = document.querySelector('#deep')!
 
-    expect(rect.top).toBeGreaterThanOrEqual(0)
-    expect(rect.bottom).toBeLessThanOrEqual(innerHeight)
+    expect(deep.getBoundingClientRect().top).toBeGreaterThan(innerHeight)
+    await expect.poll(() => deep.getBoundingClientRect().bottom).toBeLessThanOrEqual(innerHeight)
+    expect(deep.getBoundingClientRect().top).toBeGreaterThanOrEqual(0)
+  })
+
+  it('slides the light and the card from one target to the next', async () => {
+    const tour = make({
+      steps: [
+        { target: '#save', title: 'Save' },
+        { target: '[data-tour="search"]', title: 'Search' },
+      ],
+    })
+
+    const ringX = () => find('.ring')!.getBoundingClientRect().x
+    const cardX = () => find('.card')!.getBoundingClientRect().x
+
+    await tour.start()
+    await frame()
+
+    const from = { ring: ringX(), card: cardX() }
+
+    await tour.next()
+
+    const seen: number[] = []
+
+    expect(cardX()).toBeCloseTo(from.card, 0)
+
+    while (ringX() < 293.9) {
+      seen.push(ringX())
+      await frame()
+    }
+
+    expect(seen.length).toBeGreaterThan(5)
+    expect(seen).toEqual([...seen].sort((first, second) => first - second))
+    expect(seen[0]).toBeCloseTo(from.ring, -1)
+    expect(cardX()).toBeGreaterThan(from.card)
   })
 
   it('ends the tour and reports an invalid selector', async () => {
@@ -332,6 +366,47 @@ describe('controls', () => {
     await tour.next()
 
     expect(onStep).toHaveBeenCalledTimes(1)
+  })
+})
+
+describe('look', () => {
+  const steps = [
+    { target: '#save', title: 'One' },
+    { target: '.field', title: 'Two' },
+    { title: 'Three' },
+  ]
+
+  it('points an arrow at the target and hides it without one', async () => {
+    const tour = make({ arrow: true, steps })
+
+    await tour.start()
+
+    const arrow = find('.arrow')!
+    const save = document.querySelector('#save')!
+
+    expect(arrow.dataset.side).toBe('bottom')
+    expect(centerOf(arrow)[0]).toBeCloseTo(centerOf(save)[0], 0)
+    expect(centerOf(arrow)[1]).toBeCloseTo(find('.card')!.getBoundingClientRect().top, 0)
+
+    await tour.goTo(2)
+    expect(arrow.hidden).toBe(true)
+  })
+
+  it('opens any step with the dots and moves with icons', async () => {
+    const tour = make({ progress: 'dots', buttons: 'icons', steps })
+
+    await tour.start()
+    expect(find('.dots')?.children).toHaveLength(3)
+    expect(find('.primary')?.textContent).toBe('')
+
+    await page.getByRole('button', { name: 'Go to step 3' }).click()
+    await expect.poll(title).toBe('Three')
+    expect(find('.dot[aria-current]')?.getAttribute('aria-label')).toBe('Go to step 3')
+
+    await page.getByRole('button', { name: 'Back' }).click()
+    await expect.poll(title).toBe('Two')
+    await page.getByRole('button', { name: 'Skip' }).click()
+    expect(tour.state.isOpen).toBe(false)
   })
 })
 
@@ -568,6 +643,9 @@ describe('focus and page access', () => {
   it.each(['light', 'dark'] as const)('has no axe violations in %s', async (theme) => {
     const tour = make({
       theme,
+      arrow: true,
+      progress: 'dots',
+      buttons: 'icons',
       steps: [
         { title: 'Intro' },
         {

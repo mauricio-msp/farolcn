@@ -60,7 +60,7 @@ Um passo também aceita todas as props do [TourStep](/docs/components/step#props
 
 ## Visual
 
-O card vive em um shadow root, então o CSS da página não chega nele. Use as variáveis, ou `::part` para o resto. As partes são `card`, `title`, `description`, `examples`, `example`, `footer`, `progress` e `button`.
+O card vive em um shadow root, então o CSS da página não chega nele. Use as variáveis, ou `::part` para o resto. As partes são `card`, `title`, `description`, `examples`, `example`, `arrow`, `footer`, `progress`, `dots`, `dot` e `button`.
 
 ```css
 :root {
@@ -72,6 +72,12 @@ O card vive em um shadow root, então o CSS da página não chega nele. Use as v
 [data-farolcn]::part(title) {
   font-size: 18px;
 }
+```
+
+Uma seta no card, pontos que abrem cada passo e setas nos botões são opções.
+
+```js
+const tour = createTour({ arrow: true, progress: 'dots', buttons: 'icons', steps })
 ```
 
 ## Idioma

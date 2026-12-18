@@ -24,7 +24,17 @@ description: O card, com título, descrição e exemplos.
 
 O `TourTitle` é obrigatório: ele é o nome do diálogo para leitores de tela. Entre as peças cabe qualquer coisa, como um formulário ou uma lista.
 
+## Seta
+
+```tsx
+<TourContent arrow>
+```
+
+A seta acompanha o lado do card e para antes dos cantos. Ela some quando o passo não tem alvo, ou quando o card precisa cobrir o elemento. Se você mudar as cores do card, passe as mesmas em `arrowClassName`.
+
 ## Props
+
+<ApiTable of="content" />
 
 `TourContent`, `TourHeader`, `TourTitle`, `TourDescription`, `TourExamples` e `TourFooter` aceitam as props do elemento que renderizam, com `className` para as suas mudanças.
 

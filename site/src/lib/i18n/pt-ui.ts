@@ -50,7 +50,7 @@ export const ptUi: Record<string, string> = {
   'Go further': 'Vá além',
   'Guides for dialogs, first visits and styling, and the version for vanilla JS.':
     'Guias de diálogos, primeira visita e estilo, e a versão para vanilla JS.',
-  '{current} of {total}': '{current} de {total}',
+  'Go to step {step}': 'Ir para o passo {step}',
   Skip: 'Pular',
   Back: 'Voltar',
   Continue: 'Continuar',
@@ -61,6 +61,7 @@ export const ptUi: Record<string, string> = {
   'Three ways to point': 'Três formas de apontar',
   'Welcome with a GIF': 'Boas-vindas com um GIF',
   'Steps with examples': 'Passos com exemplos',
+  'Arrow, dots and icons': 'Seta, pontos e ícones',
   'Inside of a dialog': 'Dentro de um diálogo',
   'From a list, with dots': 'A partir de uma lista, com pontos',
   'Your own look': 'Seu próprio visual',

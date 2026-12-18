@@ -1,7 +1,7 @@
 'use client'
 
 import { Menu } from 'lucide-react'
-import { useState } from 'react'
+import { useState, type ReactNode } from 'react'
 
 import { DocsNav } from '@/components/docs-nav'
 import { HomeLink } from '@/components/home-link'
@@ -14,7 +14,12 @@ import { Link } from '@/components/link'
 import { useTranslate } from '@/components/locale-provider'
 import { LanguageSwitch } from '@/components/language-switch'
 
-export function MobileNav({ groups }: { groups: NavGroup[] }) {
+interface MobileNavProps {
+  groups: NavGroup[]
+  github: ReactNode
+}
+
+export function MobileNav({ groups, github }: MobileNavProps) {
   const t = useTranslate()
   const [open, setOpen] = useState(false)
   const close = () => setOpen(false)
@@ -38,7 +43,10 @@ export function MobileNav({ groups }: { groups: NavGroup[] }) {
 
         <ScrollArea className="min-h-0 flex-1">
           <div className="space-y-6 px-4 pb-6">
-            <LanguageSwitch className="border-border sm:hidden" />
+            <div className="flex gap-2 sm:hidden">
+              <LanguageSwitch className="border-border" />
+              {github}
+            </div>
 
             <nav aria-label={t('Main')} className="flex flex-col">
               {mainNav.map(({ label, href }) => (

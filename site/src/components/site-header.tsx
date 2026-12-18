@@ -1,3 +1,4 @@
+import { GitHubLink } from '@/components/github-link'
 import { HomeLink } from '@/components/home-link'
 import { LanguageSwitch } from '@/components/language-switch'
 import { Link } from '@/components/link'
@@ -31,9 +32,10 @@ export async function SiteHeader() {
 
         <div className="ml-auto flex items-center gap-2">
           <Search groups={searchGroups(locale, t)} />
+          <GitHubLink className="hidden sm:inline-flex" />
           <LanguageSwitch className="hidden px-2 sm:inline-flex" />
           <ThemeToggle />
-          <MobileNav groups={docsNav(locale)} />
+          <MobileNav groups={docsNav(locale)} github={<GitHubLink />} />
         </div>
       </div>
     </header>

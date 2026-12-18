@@ -60,7 +60,7 @@ A step also takes every prop of [TourStep](/docs/components/step#props), such as
 
 ## Look
 
-The card lives in a shadow root, so the CSS of the page does not reach it. Use the variables, or `::part` for the rest. The parts are `card`, `title`, `description`, `examples`, `example`, `footer`, `progress` and `button`.
+The card lives in a shadow root, so the CSS of the page does not reach it. Use the variables, or `::part` for the rest. The parts are `card`, `title`, `description`, `examples`, `example`, `arrow`, `footer`, `progress`, `dots`, `dot` and `button`.
 
 ```css
 :root {
@@ -72,6 +72,12 @@ The card lives in a shadow root, so the CSS of the page does not reach it. Use t
 [data-farolcn]::part(title) {
   font-size: 18px;
 }
+```
+
+An arrow on the card, dots that open each step and arrows in the buttons are options.
+
+```js
+const tour = createTour({ arrow: true, progress: 'dots', buttons: 'icons', steps })
 ```
 
 ## Language

@@ -7,7 +7,10 @@ import { exampleNames, examples, type Example } from '../src/lib/examples.ts'
 
 const base = process.env.BASE_URL ?? 'http://localhost:3000'
 
+const ASSETS = '../.github/assets'
+
 mkdirSync('public/previews', { recursive: true })
+mkdirSync(ASSETS, { recursive: true })
 
 const browser = await chromium.launch()
 
@@ -50,6 +53,19 @@ for (const colorScheme of ['light', 'dark'] as const) {
       .webp({ quality: 85 })
       .toFile(`public/previews/${name}-${colorScheme}.webp`)
   }
+
+  await page.setViewportSize({ width: 1280, height: 800 })
+  await page.goto(base)
+  await page.locator('[data-slot=tour-trigger]').click()
+  await page.getByRole('button', { name: 'Go to step 3' }).click()
+  await page.locator('[data-slot=tour-dots] [aria-current=step][aria-label$="3"]').waitFor()
+  await page.waitForLoadState('networkidle')
+  await page.waitForTimeout(500)
+
+  await sharp(await page.screenshot())
+    .resize(1600)
+    .webp({ quality: 88 })
+    .toFile(`${ASSETS}/home-${colorScheme}.webp`)
 
   await context.close()
 }

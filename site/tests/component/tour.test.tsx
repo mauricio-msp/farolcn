@@ -11,6 +11,7 @@ import {
   Tour,
   TourContent,
   TourDescription,
+  TourDots,
   TourFooter,
   TourMedia,
   TourNext,
@@ -145,6 +146,58 @@ describe('Tour', () => {
     expect(
       document.elementFromPoint(save.x + 5, save.y + 5)?.closest('[data-farolcn]'),
     ).toBeTruthy()
+  })
+
+  it('has an arrow, dots and icon buttons', async () => {
+    const Compact = ({ children }: { children: string }) => (
+      <TourContent arrow>
+        <TourTitle>{children}</TourTitle>
+        <TourDots />
+        <TourSkip />
+        <TourPrevious icon />
+        <TourNext icon />
+      </TourContent>
+    )
+
+    render(
+      <>
+        <TourTrigger tour="compact">Start</TourTrigger>
+
+        <Tour id="compact">
+          <TourOverlay />
+
+          <TourStep target="[data-slot=tour-trigger]">
+            <Compact>One</Compact>
+          </TourStep>
+
+          <TourStep>
+            <Compact>Two</Compact>
+          </TourStep>
+
+          <TourStep>
+            <Compact>Three</Compact>
+          </TourStep>
+        </Tour>
+      </>,
+    )
+
+    await start()
+    await expect.poll(title).toBe('One')
+
+    const arrow = () => document.querySelector<HTMLElement>('[data-slot=tour-arrow]')!
+
+    expect(arrow().hidden).toBe(false)
+    expect(arrow().dataset.side).toBe('bottom')
+
+    await button('Go to step 3').click()
+    await expect.poll(title).toBe('Three')
+    expect(arrow().hidden).toBe(true)
+    expect(getComputedStyle(arrow()).display).toBe('none')
+
+    await button('Back').click()
+    await expect.poll(title).toBe('Two')
+    await button('Skip').click()
+    await expect.poll(card).toBeNull()
   })
 
   it('skips with Escape, unless it cannot be skipped', async () => {

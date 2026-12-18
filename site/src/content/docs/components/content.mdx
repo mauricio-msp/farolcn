@@ -24,7 +24,17 @@ description: The card, with its title, description and examples.
 
 `TourTitle` is required: it is the name of the dialog for screen readers. Between the parts you can put anything, such as a form or a checklist.
 
+## Arrow
+
+```tsx
+<TourContent arrow>
+```
+
+The arrow follows the side of the card and stops before its corners. It hides when the step has no target, or when the card has to cover the element. If you change the colors of the card, give the same ones to `arrowClassName`.
+
 ## Props
+
+<ApiTable of="content" />
 
 `TourContent`, `TourHeader`, `TourTitle`, `TourDescription`, `TourExamples` and `TourFooter` take the props of the element they render, with `className` for your changes.
 

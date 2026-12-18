@@ -1,37 +1,96 @@
-import { useId } from 'react'
+'use client'
 
+import { useId, useState, type AnimationEvent } from 'react'
+
+import { logoPaths } from '@/lib/logo-paths'
 import { cn } from '@/lib/utils'
 
-export function LogoMark({ className }: { className?: string }) {
-  const gradientId = useId()
+const BEAM_ANIMATION = 'farol-ray'
 
+function Stops() {
   return (
-    <svg viewBox="0 0 64 64" aria-hidden="true" className={cn('size-7', className)}>
-      <linearGradient id={gradientId} gradientUnits="userSpaceOnUse" x1="4" y1="4" x2="60" y2="60">
-        <stop stopColor="#fbbf24" />
-        <stop offset="0.5" stopColor="#f97316" />
-        <stop offset="1" stopColor="#e11d48" />
-      </linearGradient>
-
-      <path
-        fill={`url(#${gradientId})`}
-        fillRule="evenodd"
-        d="M14 4H50A10 10 0 0 1 60 14V30H40A10 10 0 0 0 30 40V60H14A10 10 0 0 1 4 50V14A10 10 0 0 1 14 4ZM24 13A9 9 0 0 0 24 31A9 9 0 0 0 24 13Z"
-      />
-
-      <rect x="35" y="35" width="25" height="25" rx="7" fill={`url(#${gradientId})`} />
-    </svg>
+    <>
+      <stop stopColor="var(--from)" />
+      <stop offset="0.5" stopColor="var(--mid)" />
+      <stop offset="1" stopColor="var(--to)" />
+    </>
   )
 }
 
 export function Logo({ className }: { className?: string }) {
-  return (
-    <span className={cn('inline-flex items-center gap-2 text-foreground', className)}>
-      <LogoMark />
+  const id = useId()
+  const [isPlaying, setIsPlaying] = useState(true)
 
-      <span className="font-logo text-xl leading-none font-bold tracking-tighter">
-        farol<span className="font-normal">cn</span>
-      </span>
-    </span>
+  const onAnimationEnd = ({ animationName }: AnimationEvent) => {
+    if (animationName === BEAM_ANIMATION) setIsPlaying(false)
+  }
+
+  return (
+    <svg
+      viewBox="0 0 216 64"
+      aria-hidden="true"
+      data-playing={isPlaying || undefined}
+      onPointerEnter={() => setIsPlaying(true)}
+      onAnimationEnd={onAnimationEnd}
+      className={cn('farol -ml-2 h-8 w-auto', className)}
+    >
+      <defs>
+        <linearGradient
+          id={`${id}-tower`}
+          gradientUnits="userSpaceOnUse"
+          x1="26"
+          y1="28"
+          x2="40"
+          y2="56"
+        >
+          <Stops />
+        </linearGradient>
+
+        <linearGradient
+          id={`${id}-word`}
+          gradientUnits="userSpaceOnUse"
+          x1="62"
+          y1="20"
+          x2="204"
+          y2="52"
+        >
+          <Stops />
+        </linearGradient>
+
+        <linearGradient id={`${id}-beam`} gradientUnits="userSpaceOnUse" x1="32" x2="212">
+          <stop stopColor="var(--beam)" stopOpacity="0.85" />
+          <stop offset="1" stopColor="var(--beam)" stopOpacity="0" />
+        </linearGradient>
+
+        <mask id={`${id}-mask`} maskUnits="userSpaceOnUse" x="0" y="-30" width="240" height="130">
+          <path className="ray" d={logoPaths.beam} fill="#fff" />
+        </mask>
+      </defs>
+
+      <path className="ray" d={logoPaths.beam} fill={`url(#${id}-beam)`} />
+      <path d={logoPaths.word} fill="var(--ink)" />
+
+      <g className="lit">
+        <path d={logoPaths.word} fill={`url(#${id}-word)`} mask={`url(#${id}-mask)`} />
+      </g>
+
+      <path className="cn" d={logoPaths.cn} fill={`url(#${id}-word)`} />
+
+      <path
+        className="found"
+        d={logoPaths.corners}
+        fill="none"
+        stroke="var(--mid)"
+        strokeWidth="2.6"
+        strokeLinecap="round"
+      />
+
+      <circle className="lamp" cx="32" cy="17.5" r="5.6" fill="var(--glass)" />
+      <path d={logoPaths.roof} fill="var(--ink)" />
+      <path d="M32 1.5V5" stroke="var(--ink)" strokeWidth="2.4" strokeLinecap="round" />
+      <rect x="22.5" y="22.5" width="19" height="4" rx="2" fill="var(--ink)" />
+      <path d={logoPaths.tower} fill={`url(#${id}-tower)`} />
+      <rect x="17" y="57.5" width="30" height="5" rx="2.5" fill="var(--ink)" />
+    </svg>
   )
 }

@@ -7,6 +7,8 @@ export const ptContent: Record<string, string> = {
   'Tour components for React that live in your project. The same engine runs in vanilla JS.':
     'Componentes de tour para React que vivem no seu projeto. O mesmo motor roda em vanilla JS.',
   'Get Started': 'Começar',
+  stars: 'estrelas',
+  'developed by': 'desenvolvido por',
   'Tours to try, install and change.': 'Tours para testar, instalar e mudar.',
   Example: 'Exemplo',
   Product: 'Produto',
@@ -57,6 +59,13 @@ export const ptContent: Record<string, string> = {
     'Roda quando o passo termina, também quando o tour acaba.',
   'Classes of the dark layer.': 'Classes da camada escura.',
   'Classes of the ring around the element.': 'Classes do anel em volta do elemento.',
+  'Shows an arrow that points at the element.': 'Mostra uma seta que aponta para o elemento.',
+  'Classes of the arrow. Use it when you change the colors of the card.':
+    'Classes da seta. Use quando mudar as cores do card.',
+  'The name of each dot, for screen readers.': 'O nome de cada ponto, para leitores de tela.',
+  'Shows an arrow in place of the text. The text stays for screen readers.':
+    'Mostra uma seta no lugar do texto. O texto continua para leitores de tela.',
+  'With dots, each step is a button.': 'Com dots, cada passo é um botão.',
   'A short title above the example.': 'Um título curto acima do exemplo.',
   'Uses the monospaced font.': 'Usa a fonte monoespaçada.',
   'Required. Address of the file.': 'Obrigatório. Endereço do arquivo.',

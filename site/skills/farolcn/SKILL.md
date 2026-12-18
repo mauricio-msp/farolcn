@@ -28,7 +28,7 @@ TourProvider
             ├── TourExamples
             │   └── TourExample
             └── TourFooter
-                ├── TourProgress
+                ├── TourProgress or TourDots
                 ├── TourSkip
                 ├── TourPrevious
                 └── TourNext
@@ -54,10 +54,13 @@ TourProvider
 | `TourTrigger`  | `tour`, and the props of `Button`                                                                                                                                                           |
 | `TourOverlay`  | `className`, `ringClassName`                                                                                                                                                                |
 | `TourStep`     | `target`, `placement`, `interactive`, `padding`, `radius`, `waitFor`, `missing` (`skip`, `center` or `stop`), `before`, `after`                                                             |
+| `TourContent`  | `arrow`, `arrowClassName`                                                                                                                                                                   |
 | `TourMedia`    | `src`, `alt`, `type`, `poster`, `width`, `height`, `playLabel`, `pauseLabel`                                                                                                                |
 | `TourExample`  | `label`, `code`                                                                                                                                                                             |
 | `TourProgress` | `children` as `(current, total) => node`                                                                                                                                                    |
-| `TourNext`     | `finish`, the text on the last step                                                                                                                                                         |
+| `TourDots`     | `label` as `(step) => string`                                                                                                                                                               |
+| `TourPrevious` | `icon`, shows an arrow and keeps the text for screen readers                                                                                                                                |
+| `TourNext`     | `icon`, and `finish`, the text on the last step                                                                                                                                             |
 
 `useTour(id)` returns `isOpen`, `isMoving`, `index`, `total`, `isFirst`, `isLast`, `start`, `startOnce`, `next`, `previous`, `goTo`, `skip`, `finish`, `stop` and `reset`. Inside of `Tour` the id is optional.
 
@@ -96,6 +99,8 @@ const tour = createTour({
 
 tour.start()
 ```
+
+Options of the look: `arrow: true`, `progress: 'dots'` and `buttons: 'icons'`.
 
 Steps are data: `title`, `description`, `examples`, `media` and `content`, with the same `target`, `before` and `after`. Call `tour.stop()` when the view is removed.
 

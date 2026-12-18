@@ -8,6 +8,11 @@ export const examples = {
   basic: { title: 'Three ways to point', page: 'components/tour' },
   welcome: { title: 'Welcome with a GIF', page: 'components/media' },
   snippets: { title: 'Steps with examples', page: 'components/content' },
+  compact: {
+    title: 'Arrow, dots and icons',
+    page: 'components/controls',
+    clicks: ['Next'],
+  },
   dialog: { title: 'Inside of a dialog', page: 'guides/dialogs', clicks: ['Next'] },
   'from-data': { title: 'From a list, with dots', page: 'components/use-tour' },
   styled: { title: 'Your own look', page: 'guides/styling' },

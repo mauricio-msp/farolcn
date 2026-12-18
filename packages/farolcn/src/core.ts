@@ -84,6 +84,7 @@ export type TourParts = {
   blocker: HTMLElement | null
   ring: HTMLElement | null
   card: HTMLElement | null
+  arrow: HTMLElement | null
 }
 
 export type TourStage = {
@@ -94,9 +95,25 @@ export type TourStage = {
   destroy: () => void
 }
 
-type Box = { x: number; y: number; width: number; height: number }
+type Point = { x: number; y: number }
 
 type Size = { width: number; height: number }
+
+type Box = Point & Size
+
+type Spot = Point & { side: Side | 'center' }
+
+type ScrollMove = { node: Element; from: Point; to: Point }
+
+type View = { box: Box; radius: number; spot: Point }
+
+type Move = {
+  from: View | null
+  hole: Box | null
+  scrolls: ScrollMove[]
+  startedAt: number
+  duration: number
+}
 
 type Side = Exclude<TourPlacement, 'auto'>
 
@@ -104,9 +121,11 @@ const DEFAULT_WAIT = 3000
 const DEFAULT_PADDING = 6
 const DEFAULT_RADIUS = 8
 const POLL_INTERVAL = 50
-const MOVE_TIME = 400
+const MOVE_TIME = 300
+const SCROLL_TIME = 500
 const GAP = 12
 const MARGIN = 12
+const ARROW_INSET = 20
 
 const CLOSED = {
   isOpen: false,
@@ -465,10 +484,15 @@ export function createTourController<Step extends TourStepOptions>(
 const clamp = (value: number, size: number, limit: number) =>
   Math.max(MARGIN, Math.min(value, limit - size - MARGIN))
 
-export function placeCard(hole: Box | null, card: Size, viewport: Size, placement: TourPlacement) {
+export function placeCard(
+  hole: Box | null,
+  card: Size,
+  viewport: Size,
+  placement: TourPlacement,
+): Spot {
   if (!hole) {
     return {
-      side: 'center' as const,
+      side: 'center',
       x: clamp((viewport.width - card.width) / 2, card.width, viewport.width),
       y: clamp((viewport.height - card.height) / 2, card.height, viewport.height),
     }
@@ -503,6 +527,53 @@ export function placeCard(hole: Box | null, card: Size, viewport: Size, placemen
     y: clamp(spots[side].y, card.height, viewport.height),
   }
 }
+
+export function placeArrow(hole: Box | null, card: Size, { side, x, y }: Spot): Point | null {
+  if (!hole || side === 'center') return null
+
+  const distance: Record<Side, number> = {
+    top: hole.y - y - card.height,
+    bottom: y - hole.y - hole.height,
+    left: hole.x - x - card.width,
+    right: x - hole.x - hole.width,
+  }
+
+  if (distance[side] < GAP - 1) return null
+
+  const inset = (center: number, length: number) =>
+    Math.max(ARROW_INSET, Math.min(center, length - ARROW_INSET))
+
+  const alongX = inset(hole.x + hole.width / 2 - x, card.width)
+  const alongY = inset(hole.y + hole.height / 2 - y, card.height)
+
+  const points: Record<Side, Point> = {
+    top: { x: alongX, y: card.height },
+    bottom: { x: alongX, y: 0 },
+    left: { x: card.width, y: alongY },
+    right: { x: 0, y: alongY },
+  }
+
+  return points[side]
+}
+
+const ease = (time: number) => (time < 0.5 ? 2 * time * time : 1 - (2 - 2 * time) ** 2 / 2)
+
+const mix = (from: number, to: number, progress: number) => from + (to - from) * progress
+
+const mixPoint = (from: Point, to: Point, progress: number): Point => ({
+  x: mix(from.x, to.x, progress),
+  y: mix(from.y, to.y, progress),
+})
+
+const mixView = (from: View, to: View, progress: number): View => ({
+  box: {
+    ...mixPoint(from.box, to.box, progress),
+    width: mix(from.box.width, to.box.width, progress),
+    height: mix(from.box.height, to.box.height, progress),
+  },
+  radius: mix(from.radius, to.radius, progress),
+  spot: mixPoint(from.spot, to.spot, progress),
+})
 
 function holePath({ x, y, width, height }: Box, radius: number) {
   const corner = Math.min(radius, width / 2, height / 2)
@@ -541,8 +612,19 @@ function isFullyInView(element: Element) {
   return true
 }
 
-function bringIntoView(element: Element) {
-  if (isFullyInView(element)) return
+const scrollOf = ({ scrollLeft, scrollTop }: Element): Point => ({ x: scrollLeft, y: scrollTop })
+
+const scrollNode = (node: Element, { x, y }: Point) =>
+  node.scrollTo({ left: x, top: y, behavior: 'instant' })
+
+function bringIntoView(element: Element): ScrollMove[] {
+  if (isFullyInView(element)) return []
+
+  const before: { node: Element; from: Point }[] = []
+
+  for (let node = element.parentElement; node; node = node.parentElement) {
+    before.push({ node, from: scrollOf(node) })
+  }
 
   const isTall = element.getBoundingClientRect().height > innerHeight
 
@@ -551,6 +633,10 @@ function bringIntoView(element: Element) {
     inline: 'nearest',
     behavior: 'instant',
   })
+
+  return before
+    .map(({ node, from }) => ({ node, from, to: scrollOf(node) }))
+    .filter(({ from, to }) => from.x !== to.x || from.y !== to.y)
 }
 
 function findParent(element: Element | null) {
@@ -564,6 +650,7 @@ function createHost() {
 
   host.popover = 'manual'
   host.dataset.farolcn = ''
+  host.dataset.opening = ''
   Object.assign(host.style, HOST_STYLE)
 
   return host
@@ -587,11 +674,12 @@ export function createTourStage<Step extends TourStepOptions>(
   onFrame?: () => void,
 ): TourStage {
   const host = createHost()
-  const parts: TourParts = { overlay: null, blocker: null, ring: null, card: null }
+  const parts: TourParts = { overlay: null, blocker: null, ring: null, card: null, arrow: null }
 
   let element: Element | null = null
   let frame = 0
-  let moveTimer = 0
+  let move: Move | null = null
+  let view: View | null = null
   let lastLayout = ''
 
   const mount = () => {
@@ -630,29 +718,27 @@ export function createTourStage<Step extends TourStepOptions>(
     if (!isVisible(host)) mount()
   }
 
-  const layout = (step: Step) => {
-    const { overlay, blocker, ring, card } = parts
+  const advance = () => {
+    if (!move) return 1
 
-    if (!card) return
+    const progress = Math.min(1, (performance.now() - move.startedAt) / move.duration)
+    const eased = ease(progress)
 
-    const hole = measure(step)
-    const radius = step.radius ?? options().radius ?? DEFAULT_RADIUS
-    const size = { width: card.offsetWidth, height: card.offsetHeight }
-    const viewport = { width: innerWidth, height: innerHeight }
-    const spot = placeCard(hole, size, viewport, step.placement ?? options().placement ?? 'auto')
-    const key = JSON.stringify([hole, spot, viewport, Boolean(overlay)])
+    for (const { node, from, to } of move.scrolls) scrollNode(node, mixPoint(from, to, eased))
 
-    if (key === lastLayout) return
+    if (progress === 1) move = null
 
-    lastLayout = key
+    return eased
+  }
 
-    const box = hole ?? { x: innerWidth / 2, y: innerHeight / 2, width: 0, height: 0 }
+  const drawLight = ({ box, radius }: View, hasHole: boolean, isInteractive: boolean) => {
+    const { overlay, blocker, ring } = parts
 
     if (overlay) overlay.style.clipPath = `path(evenodd, '${holePath(box, radius)}')`
 
-    if (ring) ring.hidden = !hole
+    if (ring) ring.hidden = !hasHole && !move
 
-    if (blocker) blocker.hidden = !hole || Boolean(step.interactive)
+    if (blocker) blocker.hidden = !hasHole || isInteractive
 
     for (const layer of [ring, blocker]) {
       if (!layer) continue
@@ -662,9 +748,73 @@ export function createTourStage<Step extends TourStepOptions>(
       layer.style.height = `${box.height}px`
       layer.style.borderRadius = `${radius}px`
     }
+  }
 
+  const drawArrow = (point: Point | null, side: Spot['side'], { spot }: View) => {
+    const { arrow } = parts
+
+    if (!arrow) return
+
+    arrow.hidden = !point
+
+    if (!point) return
+
+    const half = arrow.offsetWidth / 2
+
+    arrow.dataset.side = side
+    arrow.style.translate = `${spot.x + point.x - half}px ${spot.y + point.y - half}px`
+  }
+
+  const layout = (step: Step) => {
+    const { overlay, card } = parts
+
+    if (!card) return
+
+    const from = move?.from
+    const goal = move?.hole
+    const eased = advance()
+    const hole = measure(step)
+    const size = { width: card.offsetWidth, height: card.offsetHeight }
+    const viewport = { width: innerWidth, height: innerHeight }
+    const placement = step.placement ?? options().placement ?? 'auto'
+    const cardHole = (move && goal) || hole
+    const spot = placeCard(cardHole, size, viewport, placement)
+
+    const target: View = {
+      box: hole ?? { x: innerWidth / 2, y: innerHeight / 2, width: 0, height: 0 },
+      radius: step.radius ?? options().radius ?? DEFAULT_RADIUS,
+      spot: { x: Math.round(spot.x), y: Math.round(spot.y) },
+    }
+
+    const next = move && from ? mixView(from, target, eased) : target
+    const key = JSON.stringify([next, spot, viewport, !hole, !move, !overlay])
+
+    if (key === lastLayout) return
+
+    lastLayout = key
+    view = next
+    drawLight(next, Boolean(hole), Boolean(step.interactive))
     card.dataset.side = spot.side
-    card.style.translate = `${Math.round(spot.x)}px ${Math.round(spot.y)}px`
+    card.style.translate = `${next.spot.x}px ${next.spot.y}px`
+    drawArrow(placeArrow(cardHole, size, spot), spot.side, next)
+  }
+
+  const startMove = (step: Step, isFirst: boolean) => {
+    const scrolls = element ? bringIntoView(element) : []
+
+    move = null
+
+    if (prefersReducedMotion() || (isFirst && !scrolls.length)) return
+
+    move = {
+      from: isFirst ? null : view,
+      hole: measure(step),
+      scrolls,
+      startedAt: performance.now(),
+      duration: scrolls.length ? SCROLL_TIME : MOVE_TIME,
+    }
+
+    for (const { node, from } of scrolls) scrollNode(node, from)
   }
 
   const track = () => {
@@ -738,11 +888,9 @@ export function createTourStage<Step extends TourStepOptions>(
     mount()
     keepReachable()
 
-    if (element) bringIntoView(element)
+    if (!isFirst) host.removeAttribute('data-opening')
 
-    host.toggleAttribute('data-moving', !isFirst)
-    clearTimeout(moveTimer)
-    moveTimer = window.setTimeout(() => host.removeAttribute('data-moving'), MOVE_TIME)
+    startMove(state.step, isFirst)
     layout(state.step)
 
     const { card } = parts
@@ -763,7 +911,6 @@ export function createTourStage<Step extends TourStepOptions>(
 
   const destroy = () => {
     cancelAnimationFrame(frame)
-    clearTimeout(moveTimer)
     window.removeEventListener('keydown', onKeyDown, true)
     host.remove()
   }

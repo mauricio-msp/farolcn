@@ -28,6 +28,7 @@ export type TourLabels = {
   play: string
   pause: string
   progress: (current: number, total: number) => string
+  step: (step: number) => string
 }
 
 export type TourTheme = 'auto' | 'light' | 'dark'
@@ -36,6 +37,9 @@ export type CreateTourOptions = TourOptions & {
   steps: TourStep[] | (() => TourStep[])
   labels?: Partial<TourLabels>
   theme?: TourTheme
+  arrow?: boolean
+  progress?: 'text' | 'dots'
+  buttons?: 'text' | 'icons'
   className?: string
 }
 

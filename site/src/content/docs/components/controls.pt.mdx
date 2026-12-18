@@ -1,6 +1,6 @@
 ---
 title: Controles
-description: Progresso, pular, voltar e avançar.
+description: Progresso, pontos, pular, voltar e avançar.
 ---
 
 <Example name="basic" />
@@ -18,12 +18,28 @@ description: Progresso, pular, voltar e avançar.
 
 Dá para usar o mesmo rodapé em todos os passos. O `TourPrevious` some no primeiro passo, o `TourSkip` some no último, e o `TourNext` muda o texto ali.
 
+## Pontos e setas
+
+<Example name="compact" />
+
+```tsx
+<TourFooter>
+  <TourDots />
+  <TourSkip />
+  <TourPrevious icon />
+  <TourNext icon />
+</TourFooter>
+```
+
+O `TourDots` entra no lugar do `TourProgress`, e cada ponto abre o passo dele. Com `icon`, voltar e avançar viram setas, e o último passo mostra um check. Dá para misturar: pontos com botões de texto, ou progresso em texto com setas.
+
 ## Seus próprios textos
 
 ```tsx
 <TourProgress>{(current, total) => `${current}/${total}`}</TourProgress>
 <TourSkip>Not now</TourSkip>
 <TourNext finish="Start working">Continue</TourNext>
+<TourDots label={(step) => `Open step ${step}`} />
 ```
 
 ## Props
@@ -32,4 +48,4 @@ Os botões aceitam todas as props do `Button`. Para segurar um passo, chame `eve
 
 <ApiTable of="controls" />
 
-Para desenhar outros controles, como pontos, use o [useTour](/docs/components/use-tour).
+Para desenhar outros controles, use o [useTour](/docs/components/use-tour).

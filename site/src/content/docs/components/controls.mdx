@@ -1,6 +1,6 @@
 ---
 title: Controls
-description: Progress, skip, back and next.
+description: Progress, dots, skip, back and next.
 ---
 
 <Example name="basic" />
@@ -18,12 +18,28 @@ description: Progress, skip, back and next.
 
 You can use the same footer in every step. `TourPrevious` hides on the first step, `TourSkip` hides on the last one, and `TourNext` changes its text there.
 
+## Dots and arrows
+
+<Example name="compact" />
+
+```tsx
+<TourFooter>
+  <TourDots />
+  <TourSkip />
+  <TourPrevious icon />
+  <TourNext icon />
+</TourFooter>
+```
+
+`TourDots` takes the place of `TourProgress`, and each dot opens its step. With `icon`, back and next are arrows, and the last step shows a check. You can mix them: dots with text buttons, or text progress with arrows.
+
 ## Your own texts
 
 ```tsx
 <TourProgress>{(current, total) => `${current}/${total}`}</TourProgress>
 <TourSkip>Not now</TourSkip>
 <TourNext finish="Start working">Continue</TourNext>
+<TourDots label={(step) => `Open step ${step}`} />
 ```
 
 ## Props
@@ -32,4 +48,4 @@ The buttons take every prop of `Button`. To hold a step, call `event.preventDefa
 
 <ApiTable of="controls" />
 
-To draw other controls, such as dots, use [useTour](/docs/components/use-tour).
+To draw other controls, use [useTour](/docs/components/use-tour).

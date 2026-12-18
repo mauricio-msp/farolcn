@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import { Geist, Geist_Mono, Space_Grotesk } from 'next/font/google'
+import { Geist, Geist_Mono } from 'next/font/google'
 
 import '@/app/globals.css'
 import { LocaleProvider } from '@/components/locale-provider'
@@ -10,12 +10,6 @@ import { site } from '@/lib/site'
 
 const sans = Geist({ variable: '--font-sans', subsets: ['latin'] })
 const mono = Geist_Mono({ variable: '--font-mono', subsets: ['latin'], preload: false })
-
-const logo = Space_Grotesk({
-  variable: '--font-logo',
-  subsets: ['latin'],
-  weight: ['400', '700'],
-})
 
 const themeScript = `try{var t=localStorage.getItem('theme');if(t?t==='dark':matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.classList.add('dark')}catch{}`
 
@@ -41,7 +35,7 @@ export default async function RootLayout({ children }: LayoutProps<'/[lang]'>) {
     <html
       lang={languageTags[locale]}
       suppressHydrationWarning
-      className={`${sans.variable} ${mono.variable} ${logo.variable} h-full antialiased`}
+      className={`${sans.variable} ${mono.variable} h-full antialiased`}
     >
       <body className="min-h-full">
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />

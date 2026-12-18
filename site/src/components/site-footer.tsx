@@ -1,5 +1,6 @@
 import { HomeLink } from '@/components/home-link'
 import { Link } from '@/components/link'
+import { MspBadge } from '@/components/msp-badge'
 import { getTranslate } from '@/lib/i18n/server'
 import { site } from '@/lib/site'
 
@@ -37,7 +38,7 @@ export async function SiteFooter() {
 
   return (
     <footer className="mt-24 border-t bg-muted/30">
-      <div className="mx-auto max-w-[88rem] px-4 py-12 sm:px-8 md:py-16">
+      <div className="mx-auto max-w-352 px-4 py-12 sm:px-8 md:py-16">
         <div className="grid grid-cols-2 gap-x-8 gap-y-10 md:grid-cols-3 lg:grid-cols-5">
           <div className="col-span-full lg:col-span-2">
             <HomeLink />
@@ -67,7 +68,11 @@ export async function SiteFooter() {
           ))}
         </div>
 
-        <p className="mt-12 border-t pt-6 text-xs text-muted-foreground">© 2026 {site.name}</p>
+        <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t pt-6 sm:flex-row">
+          <p className="text-sm text-muted-foreground">MIT © 2026 {site.name}</p>
+
+          <MspBadge />
+        </div>
       </div>
     </footer>
   )

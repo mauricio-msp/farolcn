@@ -1,5 +1,6 @@
 import { ImageResponse } from 'next/og'
 
+import { logoPaths } from '@/lib/logo-paths'
 import { site } from '@/lib/site'
 
 export const alt = `${site.name}: guided tours you can make your own`
@@ -20,25 +21,43 @@ export default function OpenGraphImage() {
         color: '#0a0a0a',
       }}
     >
-      <div style={{ display: 'flex', alignItems: 'center', gap: 20, fontSize: 44 }}>
-        <svg width="72" height="72" viewBox="0 0 64 64">
-          <linearGradient id="farol" gradientUnits="userSpaceOnUse" x1="4" y1="4" x2="60" y2="60">
-            <stop stopColor="#fbbf24" />
-            <stop offset="0.5" stopColor="#f97316" />
-            <stop offset="1" stopColor="#e11d48" />
-          </linearGradient>
+      <svg width="324" height="96" viewBox="0 0 216 64">
+        <linearGradient id="tower" gradientUnits="userSpaceOnUse" x1="26" y1="28" x2="40" y2="56">
+          <stop stopColor="#f59e0b" />
+          <stop offset="0.5" stopColor="#ea580c" />
+          <stop offset="1" stopColor="#e11d48" />
+        </linearGradient>
 
-          <path
-            fill="url(#farol)"
-            fillRule="evenodd"
-            d="M14 4H50A10 10 0 0 1 60 14V30H40A10 10 0 0 0 30 40V60H14A10 10 0 0 1 4 50V14A10 10 0 0 1 14 4ZM24 13A9 9 0 0 0 24 31A9 9 0 0 0 24 13Z"
-          />
+        <linearGradient id="word" gradientUnits="userSpaceOnUse" x1="62" y1="20" x2="204" y2="52">
+          <stop stopColor="#f59e0b" />
+          <stop offset="0.5" stopColor="#ea580c" />
+          <stop offset="1" stopColor="#e11d48" />
+        </linearGradient>
 
-          <rect x="35" y="35" width="25" height="25" rx="7" fill="url(#farol)" />
-        </svg>
+        <linearGradient id="beam" gradientUnits="userSpaceOnUse" x1="32" y1="0" x2="212" y2="0">
+          <stop stopColor="#f59e0b" stopOpacity="0.85" />
+          <stop offset="1" stopColor="#f59e0b" stopOpacity="0" />
+        </linearGradient>
 
-        {site.name}
-      </div>
+        <path transform="rotate(7.9 32 17.5)" d={logoPaths.beam} fill="url(#beam)" />
+        <path d={logoPaths.word} fill="#141014" />
+        <path d={logoPaths.cn} fill="url(#word)" />
+
+        <path
+          d={logoPaths.corners}
+          fill="none"
+          stroke="#ea580c"
+          strokeWidth="2.6"
+          strokeLinecap="round"
+        />
+
+        <circle cx="32" cy="17.5" r="5.6" fill="#fbbf24" />
+        <path d={logoPaths.roof} fill="#141014" />
+        <path d="M32 1.5V5" stroke="#141014" strokeWidth="2.4" strokeLinecap="round" />
+        <rect x="22.5" y="22.5" width="19" height="4" rx="2" fill="#141014" />
+        <path d={logoPaths.tower} fill="url(#tower)" />
+        <rect x="17" y="57.5" width="30" height="5" rx="2.5" fill="#141014" />
+      </svg>
 
       <div style={{ display: 'flex', flexDirection: 'column', gap: 28 }}>
         <div style={{ fontSize: 96, lineHeight: 1.05, letterSpacing: -4 }}>

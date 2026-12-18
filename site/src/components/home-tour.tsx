@@ -1,16 +1,18 @@
 'use client'
 
+import { Play } from 'lucide-react'
+
 import { useTranslate } from '@/components/locale-provider'
 import {
   Tour,
   TourContent,
   TourDescription,
+  TourDots,
   TourFooter,
   TourHeader,
   TourNext,
   TourOverlay,
   TourPrevious,
-  TourProgress,
   TourProvider,
   TourSkip,
   TourStep,
@@ -56,6 +58,7 @@ export function HomeTour() {
   return (
     <TourProvider>
       <TourTrigger tour="home" variant="outline" className="h-10 px-5">
+        <Play aria-hidden className="fill-current" />
         {t('Take the tour')}
       </TourTrigger>
 
@@ -64,20 +67,19 @@ export function HomeTour() {
 
         {SECTIONS.map(({ target, title, description }) => (
           <TourStep key={title} target={target}>
-            <TourContent>
+            <TourContent arrow>
               <TourHeader>
                 <TourTitle>{t(title)}</TourTitle>
                 <TourDescription>{t(description)}</TourDescription>
               </TourHeader>
 
               <TourFooter>
-                <TourProgress>
-                  {(current, total) => t('{current} of {total}', { current, total })}
-                </TourProgress>
-
+                <TourDots label={(step) => t('Go to step {step}', { step })} />
                 <TourSkip>{t('Skip')}</TourSkip>
-                <TourPrevious>{t('Back')}</TourPrevious>
-                <TourNext finish={t('Finish')}>{t('Continue')}</TourNext>
+                <TourPrevious icon>{t('Back')}</TourPrevious>
+                <TourNext icon finish={t('Finish')}>
+                  {t('Continue')}
+                </TourNext>
               </TourFooter>
             </TourContent>
           </TourStep>

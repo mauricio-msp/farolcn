@@ -1,9 +1,12 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <linearGradient id="farol" gradientUnits="userSpaceOnUse" x1="4" y1="4" x2="60" y2="60">
-    <stop stop-color="#fbbf24"/>
-    <stop offset="0.5" stop-color="#f97316"/>
-    <stop offset="1" stop-color="#e11d48"/>
-  </linearGradient>
-  <path fill="url(#farol)" fill-rule="evenodd" d="M14 4H50A10 10 0 0 1 60 14V30H40A10 10 0 0 0 30 40V60H14A10 10 0 0 1 4 50V14A10 10 0 0 1 14 4ZM24 13A9 9 0 0 0 24 31A9 9 0 0 0 24 13Z"/>
-  <rect x="35" y="35" width="25" height="25" rx="7" fill="url(#farol)"/>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" class="farol " role="img" aria-label="farolcn"><style>.farol{--ink:#141014;--from:#F59E0B;--mid:#EA580C;--to:#E11D48;--beam:#F59E0B;--glass:#FBBF24;overflow:visible}
+@media (prefers-color-scheme:dark){.farol{--ink:#F4F4F2;--from:#FBBF24;--mid:#F97316;--to:#F43F5E;--beam:#FBBF24;--glass:#FEF3C7}}
+.farol *{transform-box:view-box}
+.farol .ray,.farol .sky{transform-origin:32px 17.5px}
+.farol .ray{transform:rotate(7.9deg)}
+.farol .sky{transform:rotate(-22.4deg)}
+.farol .lit{opacity:0}
+.farol .lamp{transform-origin:32px 17.5px}
+.farol .found{transform-origin:183px 38.5px}
+.farol .ring{transform-origin:55px 8px}
+.farol .d{opacity:.28}
+</style><defs><linearGradient id="f-g" gradientUnits="userSpaceOnUse" x1="26" y1="28" x2="40" y2="56"><stop offset="0" stop-color="var(--from)"/><stop offset=".5" stop-color="var(--mid)"/><stop offset="1" stop-color="var(--to)"/></linearGradient></defs><path d="M21 17L1 7V31L21 22ZM43 17L63 7V31L43 22Z" fill="var(--beam)"/><path d="M20 13A12 11 0 0 1 44 13Z" fill="var(--ink)"/><rect x="25" y="13" width="14" height="11" fill="var(--glass)"/><path d="M22 27H42L43.5 37L20.2 42ZM19.6 47L44.3 41.7L47 60A2 2 0 0 1 45 62H19A2 2 0 0 1 17 60Z" fill="url(#f-g)"/></svg>

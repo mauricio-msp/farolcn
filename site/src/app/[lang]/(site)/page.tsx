@@ -13,7 +13,7 @@ import { getLocale, getTranslate } from '@/lib/i18n/server'
 import { site } from '@/lib/site'
 import { cn } from '@/lib/utils'
 
-const COMMAND = `npx shadcn@latest add ${site.namespace}/tour`
+const COMMAND = `npx shadcn@latest add ${site.url}/r/tour.json`
 
 export async function generateMetadata(): Promise<Metadata> {
   return { alternates: alternatesOf('/', await getLocale()) }

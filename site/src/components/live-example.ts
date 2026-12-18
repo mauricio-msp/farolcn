@@ -6,6 +6,7 @@ export const liveExamples: Record<ExampleName, LazyExoticComponent<ComponentType
   basic: lazy(() => import('@/examples/basic')),
   welcome: lazy(() => import('@/examples/welcome')),
   snippets: lazy(() => import('@/examples/snippets')),
+  compact: lazy(() => import('@/examples/compact')),
   dialog: lazy(() => import('@/examples/dialog')),
   'from-data': lazy(() => import('@/examples/from-data')),
   styled: lazy(() => import('@/examples/styled')),
