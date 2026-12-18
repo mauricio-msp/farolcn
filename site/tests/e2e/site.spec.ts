@@ -277,17 +277,20 @@ test('a missing page says so in the language of the address, in the middle of th
 }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' })
 
-  for (const { path, status, title, home } of [
+  for (const { path, title, home } of [
     {
       path: '/nada',
-      status: 404,
       title: 'A luz não chegou a esta página',
       home: 'Voltar ao início',
     },
     { path: '/docs/nada', title: 'A luz não chegou a esta página', home: 'Voltar ao início' },
     {
+      path: '/view/nada',
+      title: 'A luz não chegou a esta página',
+      home: 'Voltar ao início',
+    },
+    {
       path: '/en/nothing/here',
-      status: 404,
       title: 'The light did not reach this page',
       home: 'Back to the home page',
     },
@@ -296,7 +299,7 @@ test('a missing page says so in the language of the address, in the middle of th
       await page.setViewportSize({ width, height: 800 })
 
       const response = await page.goto(path)
-      if (status) expect(response!.status()).toBe(status)
+      expect(response!.status()).toBe(404)
 
       await expect(page.getByRole('heading', { level: 1, name: title })).toBeVisible()
       await expect(page).toHaveTitle(/^(Página não encontrada|Page not found)/)
@@ -322,5 +325,14 @@ test('a missing page says so in the language of the address, in the middle of th
 
     await page.getByRole('link', { name: home }).click()
     await expect(page).toHaveURL(path.startsWith('/en') ? '/en' : '/')
+  }
+})
+
+test('a missing page arrives ready from the server', async ({ request }) => {
+  for (const path of ['/nada', '/docs/nada', '/view/nada']) {
+    const response = await request.get(path)
+
+    expect(response.status(), path).toBe(404)
+    expect(await response.text(), path).toContain('A luz não chegou a esta página')
   }
 })
